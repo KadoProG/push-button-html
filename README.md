@@ -28,3 +28,10 @@ original/       分割する前の、1ファイル版
 2. `src/panels.ts` の `PANELS` に1件足す。
 
 寸法は `em` で書く。1em は舞台の 1/40 で、画面の大きさに合わせて伸び縮みする。
+
+## 公開
+
+`main` に push すると、GitHub Actions が lint とビルドを行う。リポジトリが public なら、続けて GitHub Pages に公開する。
+
+初めて公開するときは、リポジトリを public にしてから、Settings → Pages の Source を「GitHub Actions」にし、
+Actions の「GitHub Pages に公開」を手動で実行する。
