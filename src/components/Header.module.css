@@ -1,0 +1,27 @@
+.header {
+  position: absolute;
+  top: 16px;
+  left: 0;
+  right: 0;
+  padding-inline: max(16px, 4vw);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  pointer-events: none;
+}
+.header > * {
+  pointer-events: auto;
+}
+.title {
+  font-size: clamp(18px, 3vw, 24px);
+  line-height: 1.2;
+  margin: 0;
+}
+.sound {
+  min-height: 44px;
+  padding: 0 18px;
+  border: 2px solid;
+  border-radius: 22px;
+  flex: none;
+}

@@ -1,0 +1,62 @@
+.controls {
+  position: absolute;
+  bottom: 14px;
+  left: 0;
+  right: 0;
+  padding-inline: max(16px, 4vw);
+  display: grid;
+  gap: 10px;
+  pointer-events: none;
+}
+.nav {
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr) 60px;
+  align-items: center;
+  max-width: 560px;
+  width: 100%;
+  margin: auto;
+  text-align: center;
+}
+.arrow {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--on-ink);
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  transition: transform 0.12s;
+}
+.arrow:active {
+  transform: scale(0.92);
+}
+.arrow:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+.arrow svg {
+  width: 26px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.count {
+  display: block;
+  font-size: 44px;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+.message {
+  display: block;
+  word-break: auto-phrase;
+  text-wrap: balance;
+  min-height: 1.5em;
+}
+@media (max-width: 600px) {
+  .message {
+    min-height: 3em;
+  }
+}

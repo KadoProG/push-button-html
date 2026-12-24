@@ -1,0 +1,85 @@
+.pole {
+  position: relative;
+  width: 28em;
+  height: 39em;
+}
+/* 後ろを横に通る手すり */
+.pole::before {
+  content: '';
+  position: absolute;
+  top: 17em;
+  height: 5em;
+  left: -150em;
+  right: -150em;
+  background: linear-gradient(#c98a00, #ffd24a 35%, #e8a90c 70%, #a87200);
+}
+.box {
+  position: absolute;
+  inset: 0;
+  border-radius: 3em;
+  background: linear-gradient(100deg, #fbf8ef, #e2dccb);
+  box-shadow:
+    inset 0 0 0 0.3em #fff,
+    1em 1.2em 0 #0003;
+  padding: 2.6em;
+  display: grid;
+  grid-template-rows: 9em 1fr;
+  gap: 2.4em;
+  justify-items: center;
+}
+.lamp {
+  width: 100%;
+  border-radius: 1.2em;
+  background: #3a1512;
+  color: #6d332c;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0.3em 0.8em #000a;
+}
+.lamp b {
+  font-size: 3.9em;
+  line-height: 1;
+}
+.lamp[data-lit] {
+  background: #ff3a22;
+  color: #fff;
+  box-shadow:
+    inset 0 0 1.6em #ffb35c,
+    0 0 0 0.4em #ffc2a8;
+}
+.button {
+  width: 22em;
+  height: 21em;
+  border-radius: 3em;
+  background: #4a4458;
+}
+.button span {
+  position: relative;
+  display: grid;
+  place-content: center;
+  width: 19.6em;
+  height: 18em;
+  margin: auto;
+  border-radius: 2.4em;
+  background: linear-gradient(160deg, #a67be0, #7443bd 60%);
+  box-shadow:
+    0 1.3em 0 #4c2689,
+    inset 0 0.2em 0 #d3b8f7;
+  color: #fff;
+  transform: translateY(-0.7em);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+  text-align: center;
+}
+.button b {
+  font-size: 2.25em;
+  line-height: 1.5;
+}
+.button[data-pressed] span {
+  transform: translateY(0.45em);
+  box-shadow:
+    0 0.1em 0 #4c2689,
+    inset 0 0.2em 0 #b795e4;
+  transition-duration: 0.03s;
+}

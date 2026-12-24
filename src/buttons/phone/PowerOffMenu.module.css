@@ -1,0 +1,48 @@
+.menu {
+  height: 100%;
+  background: #33343a;
+  padding: 7em 1.6em 0;
+}
+.label {
+  display: block;
+  font-size: 1.7em;
+  margin-bottom: 0.7em;
+}
+.slider {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 5em;
+  font-size: 1em;
+  border-radius: 2.5em;
+  background: #fff3;
+  margin: 0;
+  padding: 0 0.4em;
+  touch-action: none;
+  cursor: pointer;
+}
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 4.2em;
+  height: 4.2em;
+  border-radius: 50%;
+  background: #fff radial-gradient(circle, #fff 0 22%, #e8281e 24% 38%, #fff 40%);
+}
+.slider::-moz-range-thumb {
+  border: 0;
+  width: 4.2em;
+  height: 4.2em;
+  border-radius: 50%;
+  background: #fff radial-gradient(circle, #fff 0 22%, #e8281e 24% 38%, #fff 40%);
+}
+.cancel {
+  margin-top: 11em;
+  width: 9em;
+  height: 4.6em;
+  min-height: 44px;
+  border-radius: 3em;
+  background: #fff3;
+}
+.cancel span {
+  font-size: 1.6em;
+}

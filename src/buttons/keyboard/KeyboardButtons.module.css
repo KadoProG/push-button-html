@@ -1,0 +1,83 @@
+.keyboard {
+  width: 40em;
+  display: grid;
+  gap: 1.6em;
+}
+
+/* 打った文字が出る画面 */
+.screen {
+  height: 6em;
+  border-radius: 1em;
+  background: #26352c;
+  color: #c9f5c0;
+  display: flex;
+  align-items: center;
+  padding: 0 1.6em;
+  box-shadow: inset 0 0.3em 0.7em #0008;
+  overflow: hidden;
+}
+.screen span {
+  font: 400 3.2em/1 'DotGothic16', monospace;
+  white-space: pre;
+}
+.screen span::after {
+  content: '';
+  display: inline-block;
+  width: 0.55em;
+  height: 0.95em;
+  background: currentColor;
+  vertical-align: -0.12em;
+  margin-left: 0.1em;
+}
+
+.keys {
+  background: linear-gradient(#5b5f66, #3d4147);
+  border-radius: 1.6em;
+  padding: 1.6em;
+  display: grid;
+  gap: 0.6em;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  box-shadow:
+    0 1.4em 0 #25282c,
+    0.6em 2.6em 0 #0003;
+}
+.key {
+  --top: #fbf5e6;
+  --side: #cfc4a8;
+  height: 7.4em;
+  border-radius: 0.9em;
+  background: var(--side);
+  position: relative;
+  box-shadow: 0 0.5em 0 #1d2023;
+  color: #3b3a36;
+  transition:
+    transform 0.09s,
+    box-shadow 0.09s;
+}
+.key span {
+  position: absolute;
+  inset: 0.35em 0.8em 1.5em;
+  border-radius: 0.8em;
+  background: linear-gradient(90deg, #0000000d, #0000 25% 75%, #0000000d), var(--top);
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0.14em 0 #fff9;
+}
+.key b {
+  font-size: 2.6em;
+  line-height: 1;
+}
+.key[data-pressed] {
+  transform: translateY(0.5em);
+  box-shadow: 0 0 0 #1d2023;
+  transition-duration: 0.02s;
+}
+.space {
+  grid-column: span 3;
+}
+.enter {
+  --top: #ff6a3d;
+  --side: #c23f17;
+  grid-column: span 2;
+  color: #fff;
+}

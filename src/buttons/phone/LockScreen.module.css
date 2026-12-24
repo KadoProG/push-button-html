@@ -1,0 +1,40 @@
+.lock {
+  height: 100%;
+  background:
+    radial-gradient(circle at 75% 88%, #ffd36e 0 18%, #0000 18.4%),
+    linear-gradient(165deg, #1b3f8f, #4d7fe0 45%, #ff8f7a 80%);
+  overflow: hidden;
+}
+.date {
+  display: block;
+  font-size: 1.7em;
+  margin-top: 3.4em;
+}
+.clock {
+  display: block;
+  font: 700 6.4em/1 'Zen Maru Gothic', sans-serif;
+  margin-top: 0.12em;
+  font-variant-numeric: tabular-nums;
+}
+.volume {
+  position: absolute;
+  left: 1em;
+  top: 9em;
+  width: 0.9em;
+  height: 9em;
+  border-radius: 0.5em;
+  background: #0006;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.volume[data-show] {
+  opacity: 1;
+}
+.volume i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: #fff;
+}

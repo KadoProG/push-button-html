@@ -1,0 +1,27 @@
+.tabs {
+  position: relative;
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  pointer-events: auto;
+  width: fit-content;
+  max-width: 100%;
+  margin: auto;
+}
+.tab {
+  flex: none;
+  min-height: 44px;
+  padding: 0 13px;
+  border-radius: 22px;
+  font-size: 15px;
+}
+.tab[aria-current='true'] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+@media (max-height: 560px) {
+  .tabs {
+    display: none;
+  }
+}

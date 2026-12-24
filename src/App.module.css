@@ -1,0 +1,19 @@
+.app {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  color: var(--ink);
+}
+.scroller {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  container-type: size;
+}
+.scroller::-webkit-scrollbar {
+  display: none;
+}

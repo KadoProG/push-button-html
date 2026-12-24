@@ -1,0 +1,157 @@
+/* --w: 天面の幅、--h: 天面の高さ、--d: 押し込める深さ。
+   中の文字サイズに左右されないよう、長さとして登録しておく */
+@property --w {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+@property --h {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+@property --d {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 0px;
+}
+.unit {
+  --w: 27em;
+  --h: 19.4em;
+  --d: 5.4em;
+  --shell: light-dark(#fffaf0, #e9dcc4);
+  --shell-edge: light-dark(#d9c8a8, #9d8b68);
+  position: relative;
+  width: calc(var(--w) * 1.36);
+  height: calc(var(--h) * 1.36 + var(--d) * 1.1);
+}
+
+/* 台座 */
+.shade,
+.base,
+.rim,
+.hole {
+  position: absolute;
+  left: 0;
+  width: 100%;
+}
+.shade {
+  bottom: calc(var(--d) * -0.45);
+  left: 3%;
+  height: 70%;
+  border-radius: 50%;
+  background: #0003;
+}
+.base {
+  bottom: 0;
+  height: calc(var(--h) * 1.36 + var(--d) * 0.45);
+  border-radius: 50% / calc(var(--h) * 0.68);
+  background: linear-gradient(90deg, var(--shell-edge), var(--shell) 30%, var(--shell-edge));
+}
+.rim {
+  bottom: calc(var(--d) * 0.45);
+  height: calc(var(--h) * 1.36);
+  border-radius: 50%;
+  background: var(--shell);
+}
+.hole {
+  left: calc(var(--w) * 0.15);
+  width: calc(var(--w) * 1.06);
+  bottom: calc(var(--d) * 0.45 + var(--h) * 0.15);
+  height: calc(var(--h) * 1.06);
+  border-radius: 50%;
+  background: #3d0a08;
+}
+
+/* ためのリング */
+.gauge {
+  position: absolute;
+  left: 0;
+  bottom: calc(var(--d) * 0.45);
+  width: 100%;
+  height: calc(var(--h) * 1.36);
+  overflow: visible;
+  pointer-events: none;
+}
+.track,
+.ring {
+  fill: none;
+  stroke-width: 9;
+}
+.track {
+  stroke: #0000001c;
+}
+.ring {
+  stroke: #ff4632;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+/* ボタン本体 */
+.button {
+  position: absolute;
+  left: calc(var(--w) * 0.18);
+  width: var(--w);
+  bottom: calc(var(--d) * 0.45 + var(--h) * 0.18);
+  height: calc(var(--h) + var(--d) * 1.5);
+  border-radius: 0 0 50% 50% / 0 0 calc(var(--h) / 2) calc(var(--h) / 2);
+  overflow: hidden;
+  outline: 0;
+}
+.plunger {
+  position: absolute;
+  inset: calc(var(--d) * 0.5) 0 auto;
+  height: calc(var(--h) + var(--d));
+  will-change: transform;
+}
+.side {
+  position: absolute;
+  inset: 0;
+  border-radius: 50% / calc(var(--h) / 2);
+  background: linear-gradient(90deg, #8d0d0d, #d42018 28%, #b51512 60%, #780909);
+}
+.cap {
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--h);
+  border-radius: 50%;
+  background: radial-gradient(ellipse at 42% 26%, #ff8b72, #ff4632 42%, #ea2a1c 78%, #d81f15);
+  box-shadow:
+    inset 0 3px 0 #ffb09e,
+    inset 0 -5px 0 #c9180f;
+  display: grid;
+  place-items: center;
+  color: #fff;
+}
+.cap::before {
+  content: '';
+  position: absolute;
+  left: 17%;
+  top: 9%;
+  width: 40%;
+  height: 17%;
+  border-radius: 50%;
+  background: linear-gradient(#fffc, #fff1);
+  transform: rotate(-9deg);
+}
+.label {
+  position: relative;
+  top: 6%;
+  font-size: 5.4em;
+  line-height: 1;
+  transform: scaleY(0.86);
+  text-shadow: 0 3px 0 #a8120b;
+}
+.button:focus-visible .label {
+  text-decoration: underline;
+  text-decoration-thickness: 6px;
+  text-underline-offset: 10px;
+}
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}

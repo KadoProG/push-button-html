@@ -1,0 +1,111 @@
+.phone {
+  position: relative;
+  width: 21.4em;
+  height: 40em;
+}
+.body {
+  position: absolute;
+  inset: 0;
+  border-radius: 3.6em;
+  background: linear-gradient(90deg, #77716a, #d8d2c8 4%, #a59e94 9% 91%, #e6e0d6 96%, #77716a);
+  box-shadow: 1em 1.2em 0 #0003;
+}
+
+/* 画面 */
+.screen {
+  position: absolute;
+  inset: 0.7em;
+  border-radius: 3em;
+  background: #000;
+  overflow: hidden;
+  color: #fff;
+  text-align: center;
+}
+.island {
+  position: absolute;
+  z-index: 2;
+  top: 1.7em;
+  left: 50%;
+  width: 6em;
+  height: 1.7em;
+  margin-left: -3em;
+  border-radius: 1em;
+  background: #000;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s;
+}
+.layer[data-show] {
+  opacity: 1;
+  visibility: visible;
+}
+.spinner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 5em;
+  height: 5em;
+  margin: -2.5em;
+  border-radius: 50%;
+  border: 0.5em solid #fff3;
+  border-top-color: #fff;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* 側面のボタン。押しやすいよう、見た目より広い範囲で反応する */
+.button {
+  position: absolute;
+  width: 5.4em;
+}
+.button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2em;
+  border-radius: 0.6em;
+  background: linear-gradient(90deg, #8f887e, #efe9df 60%, #8f887e);
+  transition: transform 0.12s;
+}
+.power {
+  right: -4.4em;
+  top: 11em;
+  height: 8.4em;
+}
+.power::before {
+  left: 0;
+}
+.volumeUp,
+.volumeDown {
+  left: -4.4em;
+  height: 5em;
+}
+.volumeUp {
+  top: 9.6em;
+}
+.volumeDown {
+  top: 15.8em;
+}
+.volumeUp::before,
+.volumeDown::before {
+  right: 0;
+}
+.button[data-pressed]::before {
+  transition-duration: 0.03s;
+}
+.power[data-pressed]::before {
+  transform: translateX(-0.75em);
+}
+.volumeUp[data-pressed]::before,
+.volumeDown[data-pressed]::before {
+  transform: translateX(0.75em);
+}
