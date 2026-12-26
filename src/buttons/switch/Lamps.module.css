@@ -1,0 +1,40 @@
+.lamps {
+  display: flex;
+  justify-content: center;
+  gap: 3em;
+  height: 100%;
+}
+.lamp {
+  height: 100%;
+  overflow: visible;
+}
+/* 光のにじみと、下へ広がる光。消えている間は見えない */
+.halo,
+.beam {
+  opacity: 0;
+  transition: opacity 0.12s;
+}
+.halo {
+  fill: url(#lamp-halo);
+}
+.beam {
+  fill: url(#lamp-beam);
+}
+/* 光るところ。消えている間は、くすんだガラスの色 */
+.source {
+  fill: #8f8a78;
+  transition: fill 0.12s;
+}
+.filament {
+  stroke: #5a5648;
+}
+.lamp[data-on] .halo,
+.lamp[data-on] .beam {
+  opacity: 1;
+}
+.lamp[data-on] .source {
+  fill: #fff3c4;
+}
+.lamp[data-on] .filament {
+  stroke: #ff9d2e;
+}

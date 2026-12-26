@@ -1,0 +1,53 @@
+/* 昭和の押しボタンスイッチ。黒い樹脂の丸い台に、白（入）と黒（切）のボタン */
+.plate {
+  width: 17em;
+  height: 17em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 26%, #5a5a5a, #1a1a1a 55%, #000);
+  box-shadow:
+    inset 0 0 0 0.3em #00000080,
+    inset 0 0.2em 0.3em #ffffff30,
+    0.6em 0.9em 1.2em #0006;
+  display: grid;
+  place-items: center;
+}
+.pair {
+  display: grid;
+  gap: 1.2em;
+}
+/* ボタンの入る穴 */
+.switch {
+  width: 5.4em;
+  height: 5.4em;
+  border-radius: 50%;
+  background: #000;
+  box-shadow: inset 0 0 0 0.1em #ffffff20;
+  display: grid;
+  place-items: center;
+}
+.lever {
+  width: 4.5em;
+  height: 4.5em;
+  border-radius: 50%;
+  box-shadow:
+    0 0.55em 0.35em #000c,
+    inset 0 0.12em 0.12em #ffffff60;
+  transform: translateY(-0.4em);
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s;
+}
+.onButton .lever {
+  background: radial-gradient(circle at 35% 28%, #fffdf4, #e6dfc8 60%, #b9b196);
+}
+.offButton .lever {
+  background: radial-gradient(circle at 35% 28%, #6a6a6a, #232323 55%, #0a0a0a);
+}
+/* 選ばれているほうは、沈んだままになる */
+.switch[data-lit] .lever,
+.switch[data-pressed] .lever {
+  transform: translateY(0.15em);
+  box-shadow:
+    0 0.05em 0.1em #000c,
+    inset 0 0.12em 0.12em #ffffff60;
+}

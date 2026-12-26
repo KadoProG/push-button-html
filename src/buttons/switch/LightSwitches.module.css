@@ -1,0 +1,22 @@
+/* 上に明かり、下にスイッチ。--dark は消えている明かりの割合で、部屋の暗さに使う */
+.room {
+  position: relative;
+  isolation: isolate;
+  width: 40em;
+  height: 40em;
+  display: grid;
+  grid-template-rows: 14em minmax(0, 1fr);
+  justify-items: center;
+  align-items: center;
+}
+/* 明かりを消すほど、部屋が暗くなる */
+.room::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -100em;
+  background: #000;
+  opacity: calc(var(--dark) * 0.4);
+  pointer-events: none;
+  transition: opacity 0.15s;
+}
