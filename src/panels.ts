@@ -11,6 +11,8 @@ import { PHONE_OPTIONS } from './buttons/phone/options';
 import { PhoneButtons } from './buttons/phone/PhoneButtons';
 import { RED_OPTIONS } from './buttons/red/options';
 import { RedButton } from './buttons/red/RedButton';
+import { LightSwitches } from './buttons/switch/LightSwitches';
+import { SWITCH_OPTIONS } from './buttons/switch/options';
 import { TOILET_OPTIONS } from './buttons/toilet/options';
 import { ToiletButtons } from './buttons/toilet/ToiletButtons';
 import { TRAIN_OPTIONS } from './buttons/train/options';
@@ -128,5 +130,15 @@ export const PANELS: readonly PanelDef[] = [
     hint: '用が済んだら、流してください',
     options: TOILET_OPTIONS,
     Component: ToiletButtons,
+  },
+  {
+    id: 'switch',
+    name: '電気のスイッチ',
+    ink: 'light-dark(#3a2c12, #f6e7c4)',
+    onInk: 'light-dark(#f6e7c4, #2a2419)',
+    background: 'light-dark(#e3d2ad, #2a2419)',
+    hint: 'つけたり消したり、どうぞ',
+    options: SWITCH_OPTIONS,
+    Component: LightSwitches,
   },
 ];

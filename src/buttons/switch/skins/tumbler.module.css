@@ -1,0 +1,59 @@
+/* 昔のスイッチ。アイボリーの板に、小さなシーソーが2つ */
+.plate {
+  --screw:
+    linear-gradient(60deg, #0000 44%, #6b6650 44% 56%, #0000 56%),
+    radial-gradient(circle, #f3edd6 0 50%, #8f8768 54% 62%, #0000 66%);
+  position: relative;
+  width: 17em;
+  padding: 4em 2em;
+  border-radius: 0.5em;
+  background: linear-gradient(160deg, #f6f0dc, #d6cdb0);
+  box-shadow:
+    inset 0 0 0 0.12em #fffbe9,
+    inset 0 -0.3em 0.6em #0000001f,
+    0.6em 0.8em 1.2em #0005;
+  display: flex;
+  justify-content: center;
+  gap: 2.6em;
+}
+/* 上下のねじ */
+.plate::before,
+.plate::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 1.1em;
+  height: 1.1em;
+  margin-left: -0.55em;
+  border-radius: 50%;
+  background: var(--screw);
+}
+.plate::before {
+  top: 1.2em;
+}
+.plate::after {
+  bottom: 1.2em;
+}
+/* シーソーの入るくぼみ */
+.switch {
+  width: 4.6em;
+  height: 8.6em;
+  padding: 0.3em;
+  border-radius: 0.5em;
+  background: #2e2a21;
+  box-shadow: inset 0 0.2em 0.4em #000;
+}
+/* 切れている間は下が沈み、入っている間は上が沈む */
+.lever {
+  display: block;
+  height: 100%;
+  border-radius: 0.3em;
+  background: linear-gradient(#fffdf0, #efe7cc 46%, #b3aa8c 54%, #9c9378);
+  box-shadow: inset 0 0 0 0.06em #00000030;
+}
+.switch[data-lit] .lever {
+  background: linear-gradient(#9c9378, #b3aa8c 46%, #efe7cc 54%, #fffdf0);
+}
+.switch[data-pressed] .lever {
+  filter: brightness(0.92);
+}
