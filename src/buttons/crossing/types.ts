@@ -46,7 +46,7 @@ export const TYPES: Record<OptionValues<typeof CROSSING_OPTIONS>['type'], Crossi
     },
     walkSound: cuckoo,
   },
-  // 電球の信号と、小さな赤いボタン。表示窓は「おまちください」が灯るだけ
+  // 面全体が光って人の形が白く抜ける電球の信号と、小さな赤いボタン。表示窓は「おまちください」が灯るだけ
   retro: {
     styles: retro,
     signal: 'bulb',
