@@ -1,6 +1,11 @@
 .app {
-  position: relative;
+  display: flex;
   height: 100%;
+}
+/* ボタンの画面。履歴を開くと、広い画面ではそのぶん狭くなる */
+.main {
+  position: relative;
+  flex: 1;
   overflow: hidden;
   color: var(--ink);
 }

@@ -75,13 +75,13 @@ export function PhoneButtons({ hint, hit, say }: PanelProps) {
     cancelLongPress.current?.();
     click(2600, 0.02, 0.35);
     if (!completed) return;
-    hit();
+    hit(wasLongPress.current ? '電源（長押し）' : '電源');
     if (!wasLongPress.current) handleShortPress();
   };
 
   const changeVolume = (delta: number) => {
     clickSound();
-    hit();
+    hit(delta > 0 ? '音量を上げる' : '音量を下げる');
     if (getMode() !== 'on') return;
     setVolume(Math.max(0, Math.min(100, getVolume() + delta)));
     setShowVolume(true);

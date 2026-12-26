@@ -11,8 +11,8 @@ import { TrainDoorButtons } from './buttons/train/TrainDoorButtons';
 export type PanelProps = {
   /** 最初のひとこと */
   hint: string;
-  /** 押した回数を1増やす。message を渡すと、ひとことも変える */
-  hit: (message?: string) => void;
+  /** 押したことを数え、履歴に残す。label は押したもの。message を渡すと、ひとことも変える */
+  hit: (label: string, message?: string) => void;
   /** ひとことだけを変える */
   say: (message: string) => void;
   /** いま画面に出ているか。遅れて鳴る音を、別のボタンの画面で鳴らさないために使う */

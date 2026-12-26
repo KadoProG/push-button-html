@@ -58,12 +58,12 @@ export function RedButton({ hint, hit }: PanelProps) {
         tone(SCALE[k], SCALE[k], 0.35, 0.16, 'triangle', i * 0.06),
       );
       motion.current?.celebrate();
-      hit('満タン、お見事！');
-    } else if (s.combo >= 12) hit('止まらなくなってきた');
-    else if (s.combo >= 5) hit('いいリズム');
-    else if (s.total === 1) hit('ね、もう一回');
-    else if (charge > 0.25) hit('もう少しで満タン');
-    else hit(hint);
+      hit('押す（満タン）', '満タン、お見事！');
+    } else if (s.combo >= 12) hit('押す', '止まらなくなってきた');
+    else if (s.combo >= 5) hit('押す', 'いいリズム');
+    else if (s.total === 1) hit('押す', 'ね、もう一回');
+    else if (charge > 0.25) hit('押す', 'もう少しで満タン');
+    else hit('押す', hint);
   };
 
   return (

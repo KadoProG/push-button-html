@@ -1,7 +1,8 @@
-import { useCallback, useState, type CSSProperties } from 'react';
+import { useCallback, useRef, useState, type CSSProperties } from 'react';
 import styles from './App.module.css';
 import { Controls } from './components/Controls';
 import { Header } from './components/Header';
+import { HistorySidebar } from './components/HistorySidebar';
 import { Panel } from './components/Panel';
 import { useCarousel } from './hooks/useCarousel';
 import { PANELS } from './panels';
@@ -13,6 +14,8 @@ export function App() {
   const [records, setRecords] = useState(() =>
     PANELS.map((panel) => ({ count: 0, message: panel.hint })),
   );
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const historyButtonRef = useRef<HTMLButtonElement>(null);
 
   /** 種類ごとの回数とひとことを更新する */
   const record = useCallback((target: number, add: number, message?: string) => {
@@ -23,31 +26,43 @@ export function App() {
     );
   }, []);
 
+  const closeHistory = () => {
+    setHistoryOpen(false);
+    historyButtonRef.current?.focus();
+  };
+
   const colors = { '--ink': PANELS[index].ink, '--on-ink': PANELS[index].onInk } as CSSProperties;
 
   return (
-    <div className={styles.app} style={colors}>
-      <main ref={scrollerRef} className={styles.scroller} tabIndex={-1}>
-        {PANELS.map((panel, i) => (
-          <Panel
-            key={panel.id}
-            panel={panel}
-            index={i}
-            active={i === index}
-            record={record}
-            isCurrent={isCurrent}
-          />
-        ))}
-      </main>
-      <Header />
-      <Controls
-        index={index}
-        settled={settled}
-        count={records[index].count}
-        message={records[index].message}
-        onStep={step}
-        onSelect={goTo}
-      />
+    <div className={styles.app}>
+      <div className={styles.main} style={colors}>
+        <main ref={scrollerRef} className={styles.scroller} tabIndex={-1}>
+          {PANELS.map((panel, i) => (
+            <Panel
+              key={panel.id}
+              panel={panel}
+              index={i}
+              active={i === index}
+              record={record}
+              isCurrent={isCurrent}
+            />
+          ))}
+        </main>
+        <Header
+          historyOpen={historyOpen}
+          historyButtonRef={historyButtonRef}
+          onToggleHistory={() => setHistoryOpen(!historyOpen)}
+        />
+        <Controls
+          index={index}
+          settled={settled}
+          count={records[index].count}
+          message={records[index].message}
+          onStep={step}
+          onSelect={goTo}
+        />
+      </div>
+      {historyOpen && <HistorySidebar onClose={closeHistory} />}
     </div>
   );
 }

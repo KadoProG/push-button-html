@@ -18,10 +18,34 @@
   line-height: 1.2;
   margin: 0;
 }
-.sound {
-  min-height: 44px;
-  padding: 0 18px;
+.actions {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+.pill,
+.icon {
+  height: 44px;
   border: 2px solid;
   border-radius: 22px;
-  flex: none;
+}
+.pill {
+  padding: 0 16px;
+}
+.icon {
+  width: 44px;
+  display: grid;
+  place-items: center;
+}
+.icon svg {
+  width: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.icon[aria-expanded='true'] {
+  background: var(--ink);
+  color: var(--on-ink);
+  border-color: transparent;
 }

@@ -26,10 +26,10 @@ export function ElevatorButtons({ hint, hit, say, isActive }: PanelProps) {
     return () => c.destroy();
   }, [hint, say, isActive]);
 
-  const push = (action: (car: ElevatorCar) => void) => {
+  const push = (label: string, action: (car: ElevatorCar) => void) => {
     click(1800, 0.03, 0.5);
     tone(1250, 1200, 0.07, 0.1);
-    hit();
+    hit(label);
     if (car.current) action(car.current);
   };
 
@@ -46,7 +46,7 @@ export function ElevatorButtons({ hint, hit, say, isActive }: PanelProps) {
             className={styles.button}
             aria-label={`${floor}階`}
             lit={view.calls.includes(floor)}
-            onDown={() => push((c) => c.toggle(floor))}
+            onDown={() => push(`${floor}階`, (c) => c.toggle(floor))}
           >
             <span>
               <b>{floor}</b>
@@ -56,7 +56,7 @@ export function ElevatorButtons({ hint, hit, say, isActive }: PanelProps) {
         <PressButton
           className={styles.button}
           aria-label="ひらく"
-          onDown={() => push((c) => c.openDoor())}
+          onDown={() => push('開', (c) => c.openDoor())}
         >
           <span>
             <b>開</b>
@@ -65,7 +65,7 @@ export function ElevatorButtons({ hint, hit, say, isActive }: PanelProps) {
         <PressButton
           className={styles.button}
           aria-label="とじる"
-          onDown={() => push((c) => c.closeDoor())}
+          onDown={() => push('閉', (c) => c.closeDoor())}
         >
           <span>
             <b>閉</b>

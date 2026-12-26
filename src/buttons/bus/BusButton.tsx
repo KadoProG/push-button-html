@@ -15,13 +15,13 @@ export function BusButton({ hit, say }: PanelProps) {
     click(700, 0.05, 0.8);
     tone(200, 80, 0.07, 0.4);
     if (isLit()) {
-      hit('もう光っています。大丈夫、止まります');
+      hit('降車ボタン', 'もう光っています。大丈夫、止まります');
       return;
     }
     setLit(true);
     bell(1319, 0.06, 0.7);
     bell(1047, 0.42, 1.4);
-    hit('次、とまります');
+    hit('降車ボタン', '次、とまります');
     after(NEXT_STOP_MS, () => {
       setLit(false);
       say('停留所に着きました。次も押せます');

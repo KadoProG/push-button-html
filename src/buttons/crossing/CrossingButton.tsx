@@ -59,14 +59,14 @@ export function CrossingButton({ hint, hit, say, isActive }: PanelProps) {
     switch (getPhase()) {
       case 'idle':
         tone(1760, 1760, 0.08, 0.15, 'square', 0.08);
-        hit('もうすぐ青になります');
+        hit('押ボタン', 'もうすぐ青になります');
         startCycle();
         break;
       case 'waiting':
-        hit('連打しても早くなりません');
+        hit('押ボタン', '連打しても早くなりません');
         break;
       default:
-        hit('いま渡れます');
+        hit('押ボタン', 'いま渡れます');
     }
   };
 
