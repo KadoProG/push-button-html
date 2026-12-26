@@ -36,39 +36,51 @@
   right: -4.4em;
   width: 5.4em;
 }
-.button::before {
+.power {
+  top: 8.4em;
+  height: 4.6em;
+}
+.power::before,
+.rocker {
+  border-radius: 0.6em;
+  background: linear-gradient(90deg, var(--nub-dark), var(--nub-light) 60%, var(--nub-dark));
+  transition: transform 0.12s;
+}
+.power::before {
   content: '';
   position: absolute;
   left: 0;
   top: 0;
   bottom: 0;
   width: 2em;
-  background: linear-gradient(90deg, var(--nub-dark), var(--nub-light) 60%, var(--nub-dark));
-  transition: transform 0.12s;
 }
-.power {
-  top: 8.4em;
-  height: 4.6em;
+.power[data-pressed]::before {
+  transform: translateX(-0.75em);
+  transition-duration: 0.03s;
 }
-.power::before {
-  border-radius: 0.6em;
-}
-/* 音量は、上下がつながった1本のボタン */
+/* 音量の上半分と下半分。見た目は、下の .rocker が受け持つ */
 .volumeUp {
   top: 14.6em;
   height: 4.4em;
-}
-.volumeUp::before {
-  border-radius: 0.6em 0.6em 0 0;
 }
 .volumeDown {
   top: 19em;
   height: 4.4em;
 }
-.volumeDown::before {
-  border-radius: 0 0 0.6em 0.6em;
+/* 上下がつながった1本の音量ボタン。押した側が沈み、反対側が少し浮く */
+.rocker {
+  position: absolute;
+  right: -1em;
+  top: 14.6em;
+  width: 2em;
+  height: 8.8em;
+  pointer-events: none;
 }
-.button[data-pressed]::before {
-  transform: translateX(-0.75em);
+.phone:has(.volumeUp[data-pressed]) .rocker {
+  transform: translateX(-0.3em) rotate(-5deg);
+  transition-duration: 0.03s;
+}
+.phone:has(.volumeDown[data-pressed]) .rocker {
+  transform: translateX(-0.3em) rotate(5deg);
   transition-duration: 0.03s;
 }

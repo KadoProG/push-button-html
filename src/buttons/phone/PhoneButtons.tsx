@@ -175,6 +175,8 @@ function Phone({ type, color, hit, say }: Props) {
         aria-label="音量を下げる"
         onDown={() => changeVolume(-10)}
       />
+      {/* Android の音量ボタンは、上下がつながった1本。押した側へ傾く */}
+      {s.rocker && <span className={s.rocker} />}
       <div className={s.body} />
       <div className={`${layout.screen} ${s.screen}`}>
         <div {...layer('lock')}>
