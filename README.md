@@ -1,6 +1,6 @@
 # 押したくなるボタン
 
-思わず押したくなるボタンを7種類集めたページ。Vite + React + TypeScript。
+思わず押したくなるボタンを13種類集めたページ。Vite + React + TypeScript。
 
 ```sh
 npm install

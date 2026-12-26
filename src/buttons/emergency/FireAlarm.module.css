@@ -1,0 +1,96 @@
+.alarm {
+  width: 30em;
+  height: 38em;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 1.6em;
+}
+/* 場所を知らせる赤い表示灯。鳴っている間は明滅する */
+.lamp {
+  width: 6.4em;
+  height: 5em;
+  border-radius: 3.2em 3.2em 0.6em 0.6em;
+  background: radial-gradient(ellipse at 40% 30%, #ff9c8a, #e8281e 55%, #8d0d06);
+  box-shadow:
+    0 0 2em #ff3b28a0,
+    inset 0 0.2em 0.2em #ffd0c4;
+}
+.alarm[data-state='ringing'] .lamp {
+  animation: flash 0.25s steps(1) infinite;
+}
+@keyframes flash {
+  50% {
+    filter: brightness(0.45);
+    box-shadow: none;
+  }
+}
+/* 赤い丸い箱 */
+.box {
+  --bolt: radial-gradient(circle, #5a0a05 0 30%, #ff8a75 34% 50%, #0000 54%);
+  width: 28em;
+  height: 28em;
+  border-radius: 50%;
+  background:
+    var(--bolt) 50% 1em / 1.3em 1.3em no-repeat,
+    var(--bolt) 50% calc(100% - 1em) / 1.3em 1.3em no-repeat,
+    radial-gradient(circle at 38% 28%, #ff6a55, #d81f15 50%, #96100a);
+  box-shadow:
+    inset 0 0 0 0.3em #00000030,
+    inset 0 0.4em 0.4em #ffb0a0,
+    0.8em 1.2em 1.6em #0006;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1.2em;
+  color: #fff;
+}
+.title {
+  font-size: 2.4em;
+  line-height: 1;
+  letter-spacing: 0.15em;
+  text-indent: 0.15em;
+  text-shadow: 0 0.06em 0 #7a0c06;
+}
+/* 押しこむところ。透明な板の下に、白い面がある */
+.button {
+  width: 13em;
+  height: 13em;
+  border-radius: 50%;
+  background: #1a0806;
+  box-shadow: inset 0 0.4em 0.8em #000;
+  display: grid;
+  place-items: center;
+}
+.cover {
+  display: grid;
+  place-items: center;
+  width: 11.4em;
+  height: 11.4em;
+  border-radius: 50%;
+  background:
+    linear-gradient(130deg, #ffffffc0, #fff0 35%, #fff0 60%, #ffffff50 62%, #fff0 75%),
+    radial-gradient(circle, #fffdf6, #e9e3d2);
+  box-shadow:
+    0 0.5em 0.4em #0008,
+    inset 0 0 0 0.3em #ffffff90;
+  color: #1c1c1c;
+  text-align: center;
+  transform: translateY(-0.3em);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.cover b {
+  font-size: 2.6em;
+  line-height: 1.2;
+}
+/* 軽く押すと少しだけ沈み、鳴ったあとは深く沈んだままになる */
+.button[data-pressed] .cover {
+  transform: translateY(0.1em);
+  transition-duration: 0.05s;
+}
+.button[data-lit] .cover {
+  transform: translateY(0.5em) scale(0.96);
+  box-shadow: inset 0 0.4em 0.8em #0007;
+}

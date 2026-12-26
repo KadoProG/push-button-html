@@ -7,6 +7,8 @@ import { CrossingButton } from './buttons/crossing/CrossingButton';
 import { CROSSING_OPTIONS } from './buttons/crossing/options';
 import { ElevatorButtons } from './buttons/elevator/ElevatorButtons';
 import { ELEVATOR_OPTIONS } from './buttons/elevator/options';
+import { EmergencyButtons } from './buttons/emergency/EmergencyButtons';
+import { EMERGENCY_OPTIONS } from './buttons/emergency/options';
 import { Gamepad } from './buttons/gamepad/Gamepad';
 import { GAMEPAD_OPTIONS } from './buttons/gamepad/options';
 import { KeyboardButtons } from './buttons/keyboard/KeyboardButtons';
@@ -176,5 +178,15 @@ export const PANELS: readonly PanelDef[] = [
     hint: '好きなボタンを押してください',
     options: GAMEPAD_OPTIONS,
     Component: Gamepad,
+  },
+  {
+    id: 'emergency',
+    name: '非常ボタン',
+    ink: 'light-dark(#3a0d08, #ffd9d2)',
+    onInk: 'light-dark(#ffd9d2, #2a1414)',
+    background: 'light-dark(#d9d3c7, #2a1414)',
+    hint: '本当は、いたずらに押してはいけません',
+    options: EMERGENCY_OPTIONS,
+    Component: EmergencyButtons,
   },
 ];

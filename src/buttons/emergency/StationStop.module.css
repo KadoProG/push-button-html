@@ -1,0 +1,84 @@
+.station {
+  width: 30em;
+  height: 38em;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 1.4em;
+}
+/* 上の警告灯。鳴っている間は明滅する */
+.lamp {
+  width: 7em;
+  height: 5.4em;
+  border-radius: 3.5em 3.5em 0.6em 0.6em;
+  background: radial-gradient(ellipse at 40% 30%, #a84a40, #5a1510 60%, #2a0806);
+  box-shadow: inset 0 0.2em 0.2em #ffffff40;
+}
+.station[data-active] .lamp {
+  background: radial-gradient(ellipse at 40% 30%, #ffc0b4, #ff3b28 55%, #a3150d);
+  box-shadow:
+    0 0 2.6em #ff3b28,
+    inset 0 0.2em 0.2em #ffd0c4;
+  animation: flash 0.3s steps(1) infinite;
+}
+@keyframes flash {
+  50% {
+    filter: brightness(0.4);
+    box-shadow: none;
+  }
+}
+/* 黄色と黒のしまで縁どった板 */
+.plate {
+  width: 26em;
+  padding: 2.4em 2em 2em;
+  border: 1.2em solid;
+  border-image: repeating-linear-gradient(-45deg, #ffd21f 0 1.4em, #1c1c1c 1.4em 2.8em) 20;
+  background: linear-gradient(160deg, #fffdf2, #ece6d2);
+  box-shadow: 0.8em 1.2em 1.6em #0006;
+  display: grid;
+  justify-items: center;
+  gap: 1.4em;
+  color: #c8160c;
+}
+.title {
+  font-size: 2.6em;
+  line-height: 1;
+}
+.note {
+  font-size: 1.3em;
+  line-height: 1.5;
+  text-align: center;
+  color: #1c1c1c;
+}
+.button {
+  width: 14em;
+  height: 14em;
+  border-radius: 50%;
+  background: #2a2a2a;
+  box-shadow:
+    0 0 0 0.4em #ffd21f,
+    inset 0 0.3em 0.6em #000;
+  display: grid;
+  place-items: center;
+}
+.cap {
+  width: 11.6em;
+  height: 11.6em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 26%, #ff9c8a, #ff3b28 45%, #b3160c);
+  box-shadow:
+    0 1.1em 0 #7a0c06,
+    0 1.4em 0.8em #0008,
+    inset 0 0.3em 0.3em #ffd0c4;
+  transform: translateY(-0.9em);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+.button[data-pressed] .cap {
+  transform: translateY(0);
+  box-shadow:
+    0 0.15em 0 #7a0c06,
+    inset 0 0.3em 0.3em #ffd0c4;
+  transition-duration: 0.03s;
+}
