@@ -4,12 +4,14 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # PR では lint とビルドだけを確かめ、公開はしない
+  pull_request:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -24,14 +26,14 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run build
-      - if: ${{ !github.event.repository.private }}
+      - if: ${{ github.event_name != 'pull_request' && !github.event.repository.private }}
         uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
   # private の間は Pages を使えないので、public のときだけ公開する
   deploy:
-    if: ${{ !github.event.repository.private }}
+    if: ${{ github.event_name != 'pull_request' && !github.event.repository.private }}
     needs: build
     runs-on: ubuntu-latest
     permissions:

@@ -1,0 +1,133 @@
+.sidebar {
+  --ink: light-dark(#26221c, #f1ece2);
+  --line: light-dark(#0000001f, #ffffff24);
+  flex: none;
+  width: 320px;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background: light-dark(#fbf8f1, #1d1b18);
+  color: var(--ink);
+  border-left: 1px solid var(--line);
+  font-weight: 700;
+}
+.scrim {
+  display: none;
+}
+/* 狭い画面では、横に並べず上に重ねる */
+@media (max-width: 800px) {
+  .sidebar {
+    position: fixed;
+    z-index: 2;
+    inset: 0 0 0 auto;
+    width: min(88vw, 340px);
+    box-shadow: -8px 0 24px #0004;
+  }
+  .scrim {
+    display: block;
+    position: fixed;
+    z-index: 1;
+    inset: 0;
+    background: #0007;
+  }
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 10px 10px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.title {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.2;
+}
+.close {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.close svg {
+  width: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: 12px;
+}
+.empty {
+  margin: 0;
+  padding: 28px 18px;
+  opacity: 0.6;
+}
+.date {
+  position: sticky;
+  top: 0;
+  margin: 0;
+  padding: 8px 18px;
+  font-size: 13px;
+  background: light-dark(#f0ebdf, #2a2723);
+}
+.entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.entry {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 12px;
+  padding: 8px 18px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.4;
+}
+.entry time {
+  grid-row: span 2;
+  align-self: center;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.6;
+}
+.panel {
+  font-size: 12px;
+  opacity: 0.6;
+}
+.label {
+  overflow-wrap: anywhere;
+}
+
+.footer {
+  padding: 12px 18px 16px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  gap: 10px;
+}
+.note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  opacity: 0.6;
+}
+.clear {
+  min-height: 48px;
+  border-radius: 24px;
+  border: 2px solid;
+  color: light-dark(#b3261e, #ff8a80);
+}
+.clear[data-armed] {
+  background: light-dark(#b3261e, #ff8a80);
+  border-color: transparent;
+  color: light-dark(#fff, #2b0705);
+}
+.clear:disabled {
+  opacity: 0.35;
+  cursor: default;
+}

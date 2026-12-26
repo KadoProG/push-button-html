@@ -58,7 +58,7 @@ export function KeyboardButtons({ hint, hit, isActive }: PanelProps) {
   const handleDown = (key: string, big: boolean) => {
     downSound(big);
     setText((t) => (key === 'Enter' ? '' : (t + key).slice(-MAX_LENGTH)));
-    hit(key === 'Enter' ? 'ッターン！' : hint);
+    hit(key === ' ' ? 'スペース' : key, key === 'Enter' ? 'ッターン！' : hint);
   };
 
   return (

@@ -69,19 +69,22 @@ export function useCarousel(ids: readonly string[]) {
     return () => window.removeEventListener('hashchange', openHash);
   }, [ids, goTo]);
 
-  // 幅が変わっても同じ種類を表示し続ける。書体の読み込みでも幅が変わる
+  // 幅が変わっても同じ種類を表示し続ける。履歴を開いたときも幅が変わる
   useEffect(() => {
     let alive = true;
-    const keep = () => goTo(current.current, true);
-    window.addEventListener('resize', keep);
+    const observer = new ResizeObserver(() => goTo(current.current, true));
+    observer.observe(scrollerRef.current!);
+    // 書体が読み込まれると、タブの幅が変わる
     document.fonts.ready.then(() => alive && setSettled((n) => n + 1));
     return () => {
       alive = false;
-      window.removeEventListener('resize', keep);
+      observer.disconnect();
     };
   }, [goTo]);
 
   useEffect(() => {
+    // 履歴の一覧をホイールで送っても切り替わらないよう、ボタンの画面の上だけで受ける
+    const area = scrollerRef.current!.parentElement!;
     let lastWheel = 0;
     const onWheel = (e: WheelEvent) => {
       if (Math.abs(e.deltaY) <= Math.abs(e.deltaX) || e.ctrlKey) return;
@@ -97,10 +100,10 @@ export function useCarousel(ids: readonly string[]) {
       e.preventDefault();
       step(e.key === 'ArrowRight' ? 1 : -1);
     };
-    window.addEventListener('wheel', onWheel, { passive: true });
+    area.addEventListener('wheel', onWheel, { passive: true });
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      window.removeEventListener('wheel', onWheel);
+      area.removeEventListener('wheel', onWheel);
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [step]);

@@ -35,7 +35,7 @@ export function TrainDoorButtons({ hit, say, isActive }: PanelProps) {
   const push = (action: Action) => {
     click(900, 0.05, 0.7);
     tone(240, 110, 0.06, 0.3);
-    hit();
+    hit(action === 'open' ? 'あける' : 'しめる');
 
     const { chime, already, moving, done } = ACTIONS[action];
     if (getDoor() === action) {
