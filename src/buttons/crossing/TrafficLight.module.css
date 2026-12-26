@@ -1,37 +1,120 @@
 .signal {
-  background: #20262b;
+  background: linear-gradient(100deg, #2a3138, #171b1f);
   border-radius: 1.6em;
   padding: 1.3em;
   display: grid;
   gap: 1.2em;
-  box-shadow: 0.8em 1em 0 #0004;
+  box-shadow:
+    inset 0 0 0 0.12em #ffffff20,
+    0.8em 1em 1.2em #0005;
 }
-.signal svg {
+.lamp {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: 0.8em;
+  background: #0c0f11;
+  overflow: hidden;
+}
+.lamp svg {
   display: block;
   width: 100%;
-  background: #0c0f11;
-  border-radius: 0.8em;
+  height: 100%;
+  transition: fill 0.15s;
 }
 .red {
-  fill: #4a1713;
+  --on: #ff4632;
+  --off: #4a1713;
 }
 .green {
-  fill: #0e3a34;
+  --on: #2fe0b5;
+  --off: #0e3a34;
 }
-.signal[data-light='stop'] .red {
-  fill: #ff4632;
+.lamp svg {
+  fill: var(--off);
 }
-.signal[data-light='go'] .green {
-  fill: #2fe0b5;
+.signal[data-light='stop'] .red svg,
+.signal[data-light='go'] .green svg {
+  fill: var(--on);
+  filter: drop-shadow(0 0 0.5em var(--on));
 }
-.signal[data-light='blink'] .green {
+.signal[data-light='blink'] .green svg {
   animation: blink 0.5s steps(1) infinite;
 }
 @keyframes blink {
   0% {
-    fill: #2fe0b5;
+    fill: var(--on);
   }
   50% {
-    fill: #0e3a34;
+    fill: var(--off);
   }
+}
+
+/* LED 式は、粒の並びが見える */
+.signal:not([data-kind='bulb']) .lamp::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, #0000 0 38%, #0c0f11 46%) 0 0 / 0.42em 0.42em;
+}
+
+/* 電球式は、ひさしが付き、絵の色もくすんでいる。光はにじむ */
+.signal[data-kind='bulb'] {
+  background: linear-gradient(100deg, #4b5258, #2b3035);
+}
+.signal[data-kind='bulb'] .lamp {
+  overflow: visible;
+  border-radius: 0.4em;
+}
+.signal[data-kind='bulb'] .lamp::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: -0.5em;
+  right: -0.5em;
+  top: -0.5em;
+  height: 2em;
+  border-radius: 0.4em 0.4em 0 0;
+  background: linear-gradient(#3a4046, #1d2125);
+  box-shadow: 0 0.3em 0.4em #0008;
+}
+.signal[data-kind='bulb'] .red {
+  --on: #ff6a3c;
+  --off: #3a1a14;
+  background: #170807;
+}
+.signal[data-kind='bulb'] .green {
+  --on: #54e3a0;
+  --off: #123a2c;
+  background: #06140f;
+}
+.signal[data-kind='bulb'][data-light='stop'] .red,
+.signal[data-kind='bulb'][data-light='go'] .green {
+  background: radial-gradient(circle, color-mix(in srgb, var(--on), #000 55%), #0c0f11 90%);
+}
+.signal[data-kind='bulb'][data-light='stop'] .red svg,
+.signal[data-kind='bulb'][data-light='go'] .green svg {
+  filter: drop-shadow(0 0 0.9em var(--on)) blur(0.03em);
+}
+
+/* 残り時間の目盛り。上から消えていく */
+.bars {
+  position: absolute;
+  z-index: 1;
+  left: 0.7em;
+  top: 1.2em;
+  bottom: 1.2em;
+  width: 0.9em;
+  display: grid;
+  gap: 0.3em;
+}
+.bars i {
+  border-radius: 0.1em;
+  background: var(--off);
+}
+.bars i[data-on] {
+  background: var(--on);
+  box-shadow: 0 0 0.4em var(--on);
+}
+.signal[data-kind='count'] .lamp svg {
+  translate: 8% 0;
 }

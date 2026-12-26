@@ -1,61 +1,7 @@
+/* 左に信号機、右に押ボタンの箱。箱の見た目は skins/ の CSS で付ける */
 .crossing {
   display: grid;
   grid-template-columns: 14em 23em;
   gap: 2.4em;
   align-items: end;
-}
-.box {
-  background: linear-gradient(110deg, #ffd52e, #f5b800);
-  border-radius: 2em;
-  height: 34em;
-  padding: 2em;
-  box-shadow:
-    inset 0 0 0 0.3em #ffe98a,
-    1em 1.2em 0 #0004;
-  display: grid;
-  grid-template-rows: auto 6em 1fr;
-  gap: 1.6em;
-  justify-items: center;
-  color: #2a2000;
-}
-.title {
-  font-size: 2.3em;
-  line-height: 1.2;
-}
-.display {
-  width: 100%;
-  background: #1a0d0b;
-  border-radius: 0.7em;
-  display: grid;
-  place-items: center;
-  color: #ff5a3c;
-}
-.display b {
-  font: 400 2.4em/1 'DotGothic16', monospace;
-  white-space: nowrap;
-}
-.button {
-  width: 15em;
-  height: 15em;
-  border-radius: 50%;
-  background: #2b2b2b;
-  align-self: center;
-}
-.button span {
-  display: block;
-  width: 12.4em;
-  height: 12.4em;
-  margin: auto;
-  border-radius: 50%;
-  background: radial-gradient(circle at 38% 28%, #fff, #e9edf0 45%, #bcc5cb);
-  box-shadow: 0 1.2em 0 #7f8a91;
-  transform: translateY(-0.6em);
-  transition:
-    transform 0.14s,
-    box-shadow 0.14s;
-}
-.button[data-pressed] span {
-  transform: translateY(0.5em);
-  box-shadow: 0 0 0 #7f8a91;
-  transition-duration: 0.03s;
 }

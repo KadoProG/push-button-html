@@ -1,0 +1,112 @@
+/* 最新のバス。黄色い箱に、だいだい色の大きなボタン。押すと、ボタンも光る */
+.pole {
+  position: relative;
+  width: 27em;
+  height: 38em;
+}
+/* 後ろを横に通る、すべり止めつきの手すり */
+.pole::before {
+  content: '';
+  position: absolute;
+  top: 17em;
+  height: 4.4em;
+  left: -150em;
+  right: -150em;
+  background:
+    repeating-linear-gradient(90deg, #0000 0 0.5em, #0000001f 0.5em 0.62em),
+    linear-gradient(#c96a00, #ff9d2e 35%, #f07800 70%, #a85500);
+}
+.box {
+  position: absolute;
+  inset: 0;
+  border-radius: 4em;
+  background: linear-gradient(160deg, #ffe45c, #f5c400 55%, #d6a600);
+  box-shadow:
+    inset 0 0.25em 0 #fff8,
+    inset 0 -0.6em 0.8em #00000026,
+    1em 1.2em 1.4em #0005;
+  padding: 2.6em;
+  display: grid;
+  grid-template-rows: 7.6em 1fr;
+  gap: 2em;
+  justify-items: center;
+}
+.lamp {
+  width: 100%;
+  border-radius: 1.6em;
+  background: #2b1238;
+  color: #5d3a70;
+  display: grid;
+  place-items: center;
+  box-shadow: inset 0 0.3em 0.8em #000a;
+  transition:
+    background 0.15s,
+    color 0.15s,
+    box-shadow 0.15s;
+}
+.lamp b {
+  font: 400 3.5em/1 'Dela Gothic One', sans-serif;
+}
+.box[data-lit] .lamp {
+  background: radial-gradient(ellipse, #c77dff, #7a1fd6 75%);
+  color: #fff;
+  box-shadow:
+    inset 0 0 1.4em #e7c4ff,
+    0 0 2.2em #a24dff;
+}
+.button {
+  width: 100%;
+  height: 100%;
+  border-radius: 3.2em;
+  background: #5a3a00;
+  box-shadow: inset 0 0.3em 0.6em #0009;
+}
+.cap {
+  display: grid;
+  place-content: center;
+  width: calc(100% - 2.4em);
+  height: calc(100% - 3em);
+  margin: auto;
+  border-radius: 2.6em;
+  background: radial-gradient(ellipse at 40% 25%, #ffc46b, #ff8a1f 50%, #e56a00);
+  box-shadow:
+    0 1.2em 0 #a34a00,
+    0 1.5em 0.8em #0006,
+    inset 0 0.2em 0 #ffe0b0;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 0.06em 0 #a34a0090;
+  transform: translateY(-0.65em);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s,
+    filter 0.15s;
+}
+.cap b {
+  font-size: 2.6em;
+  line-height: 1.4;
+}
+.cap b::first-line {
+  font: 400 1.9em/1.1 'Dela Gothic One', sans-serif;
+}
+.button[data-pressed] .cap {
+  transform: translateY(0.4em);
+  box-shadow:
+    0 0.1em 0 #a34a00,
+    inset 0 0.2em 0 #ffe0b0;
+  transition-duration: 0.03s;
+}
+/* 押されたあとは、ボタンの中も灯る */
+.box[data-lit] .cap {
+  filter: brightness(1.2) saturate(1.15);
+  box-shadow:
+    0 1.2em 0 #a34a00,
+    0 0 2.4em #ffb347,
+    inset 0 0 2em #fff2c4;
+}
+.box[data-lit] .button[data-pressed] .cap {
+  box-shadow:
+    0 0.1em 0 #a34a00,
+    0 0 2.4em #ffb347,
+    inset 0 0 2em #fff2c4;
+}

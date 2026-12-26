@@ -1,6 +1,8 @@
 import type { ComponentType } from 'react';
 import { BusButton } from './buttons/bus/BusButton';
+import { BUS_OPTIONS } from './buttons/bus/options';
 import { CrossingButton } from './buttons/crossing/CrossingButton';
+import { CROSSING_OPTIONS } from './buttons/crossing/options';
 import { ElevatorButtons } from './buttons/elevator/ElevatorButtons';
 import { ELEVATOR_OPTIONS } from './buttons/elevator/options';
 import { KeyboardButtons } from './buttons/keyboard/KeyboardButtons';
@@ -102,7 +104,7 @@ export const PANELS: readonly PanelDef[] = [
     onInk: 'light-dark(#d9f7ef, #15403a)',
     background: 'light-dark(#4fae9b, #15403a)',
     hint: '次で降りますか？',
-    options: [],
+    options: BUS_OPTIONS,
     Component: BusButton,
   },
   {
@@ -112,7 +114,7 @@ export const PANELS: readonly PanelDef[] = [
     onInk: '#1d3653',
     background: 'light-dark(#35597d, #13243a)',
     hint: '渡るときに押してください',
-    options: [],
+    options: CROSSING_OPTIONS,
     Component: CrossingButton,
   },
 ];
