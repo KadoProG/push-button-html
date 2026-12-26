@@ -1,0 +1,103 @@
+/* 首都圏の通勤電車。ステンレスの箱に丸いボタンが2つ。押せるほうは、まわりの輪が光る */
+.train {
+  --wall: linear-gradient(90deg, #d5d8d4, #f1f2ef 50%, #d5d8d4);
+  --sill: #7c8488;
+  --door-ms: 1.5s;
+}
+.housing {
+  align-self: center;
+  height: 34em;
+  padding: 1.4em 0 1.6em;
+  border-radius: 1em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background:
+    repeating-linear-gradient(0deg, #fff0 0 2px, #ffffff38 2px 3px),
+    linear-gradient(100deg, #a9afb3, #eceef0 35%, #bfc5c9 65%, #dfe2e4);
+  box-shadow:
+    inset 0 0 0 0.1em #ffffffb0,
+    inset 0 0 0 0.22em #7d858a55,
+    0.6em 0.8em 1.2em #0005;
+}
+.title,
+.caption {
+  border-radius: 0.3em;
+  background: #1d2124;
+  color: #fff;
+  line-height: 1.2;
+}
+.title {
+  font-size: 1.4em;
+  padding: 0.15em 1em;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+}
+.caption {
+  font-size: 1.5em;
+  padding: 0.15em 0.7em;
+}
+.button {
+  display: grid;
+  justify-items: center;
+  gap: 0.8em;
+}
+.open {
+  --led: #3dff8f;
+  --led-off: #14402a;
+}
+.close {
+  --led: #ffa23d;
+  --led-off: #4a2c0c;
+}
+/* LED の輪 */
+.ring {
+  display: grid;
+  place-items: center;
+  width: 8.8em;
+  height: 8.8em;
+  border-radius: 50%;
+  background: #202427;
+  box-shadow:
+    0 0 0 0.12em #ffffff90,
+    inset 0 0 0 0.55em var(--led-off);
+  transition: box-shadow 0.3s;
+}
+.ready .ring {
+  box-shadow:
+    0 0 0 0.12em #ffffff90,
+    inset 0 0 0 0.55em var(--led),
+    0 0 1.4em var(--led);
+}
+.cap {
+  display: grid;
+  place-items: center;
+  width: 6.6em;
+  height: 6.6em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #5e646a, #1c1f22 60%, #0b0c0d);
+  box-shadow:
+    0 0.4em 0.4em #000a,
+    inset 0 0.1em 0.1em #ffffff40;
+  transform: translateY(-0.25em);
+  transition:
+    transform 0.14s,
+    box-shadow 0.14s;
+}
+.cap svg {
+  width: 3.6em;
+  fill: #fff;
+  transition: fill 0.2s;
+}
+.button[data-pressed] .cap {
+  transform: translateY(0.15em);
+  box-shadow:
+    0 0.05em 0.1em #000a,
+    inset 0 0.1em 0.1em #ffffff40;
+  transition-duration: 0.03s;
+}
+.button[data-lit] .cap svg {
+  fill: var(--led);
+  filter: drop-shadow(0 0 0.3em var(--led));
+}

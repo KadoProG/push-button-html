@@ -1,3 +1,5 @@
+/* ドアまわり。どのタイプにも共通。壁の色（--wall）、敷居の色（--sill）、
+   開け閉めの時間（--door-ms）と、ボタンの箱の見た目は skins/ の CSS で付ける */
 .train {
   width: 40em;
   height: 37em;
@@ -5,15 +7,39 @@
   grid-template-columns: 27em 12em;
   gap: 1em;
 }
-
-/* ドア */
 .doorway {
+  display: grid;
+  grid-template-rows: 3.4em minmax(0, 1fr);
+  padding: 0 1em;
+  border-radius: 0.8em 0.8em 0 0;
+  border-bottom: 1.6em solid var(--sill);
+  background: var(--wall);
+  box-shadow:
+    inset 0 0 0 0.12em #ffffff80,
+    0.6em 0.8em 1.2em #0005;
+}
+
+/* ドアの上の案内表示 */
+.led {
+  margin: 0.6em 4em;
+  border-radius: 0.3em;
+  background: #120c08;
+  box-shadow: inset 0 0.1em 0.4em #000;
+  color: #ff9a2e;
+  text-shadow: 0 0 0.3em #ff7a00;
+  display: grid;
+  place-items: center;
+}
+.led b {
+  font: 400 1.45em/1 'DotGothic16', monospace;
+  white-space: nowrap;
+}
+
+.opening {
   position: relative;
   overflow: hidden;
-  border: 1em solid #8b959b;
-  border-bottom-width: 1.8em;
-  border-radius: 1.6em 1.6em 0 0;
-  background: #9bd7f0;
+  background: #000;
+  box-shadow: 0 0 0 0.2em #2b2f33;
 }
 .scenery {
   position: absolute;
@@ -26,9 +52,12 @@
   top: 0;
   bottom: 0;
   width: 50%;
-  overflow: hidden;
-  transition: transform 1.5s cubic-bezier(0.5, 0, 0.3, 1);
-  box-shadow: inset 0 0 0 0.12em #7b858b;
+  transition: transform var(--door-ms) cubic-bezier(0.5, 0, 0.3, 1);
+}
+.leaf svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .left {
   left: 0;
@@ -36,99 +65,12 @@
 .right {
   right: 0;
 }
-/* 窓。まわりの面は、大きな影で塗っている */
-.leaf::before {
-  content: '';
-  position: absolute;
-  inset: 4em 2.2em 13em;
-  border-radius: 1.4em;
-  box-shadow:
-    0 0 0 0.5em #59636a,
-    0 0 0 40em #d3d9dc;
+.right svg {
+  scale: -1 1;
 }
-.leaf::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 3em;
-  background: #f2b705;
-}
-.doorway[data-open] .left {
+.opening[data-open] .left {
   transform: translateX(-93%);
 }
-.doorway[data-open] .right {
+.opening[data-open] .right {
   transform: translateX(93%);
-}
-
-/* 操作盤 */
-.panel {
-  background: linear-gradient(#f4f5f3, #dcdfdc);
-  border-radius: 1.2em;
-  box-shadow: 0.6em 0.8em 0 #0003;
-  padding: 1.6em 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  color: #24313a;
-}
-.title {
-  font-size: 2.6em;
-  line-height: 1;
-}
-.green {
-  --color: #19a463;
-  --edge: #0a6339;
-}
-.red {
-  --color: #e0402f;
-  --edge: #8d1c11;
-}
-.button {
-  width: 9.4em;
-  height: 12.6em;
-  display: grid;
-  justify-items: center;
-  align-content: space-between;
-}
-.button i {
-  width: 9em;
-  height: 9em;
-  border-radius: 50%;
-  background: #39444b;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 0 0 0.3em #aab2b5;
-}
-.button u {
-  width: 7.4em;
-  height: 7.4em;
-  border-radius: 50%;
-  background: radial-gradient(circle at 40% 30%, #fff, var(--color) 70%);
-  box-shadow: 0 0.7em 0 var(--edge);
-  transform: translateY(-0.4em);
-  display: grid;
-  place-items: center;
-  transition:
-    transform 0.14s,
-    box-shadow 0.14s;
-}
-.button svg {
-  width: 4em;
-  fill: #fff;
-}
-.button b {
-  font-size: 2em;
-  line-height: 1.1;
-}
-.button[data-pressed] u {
-  transform: translateY(0.3em);
-  box-shadow: 0 0 0 var(--edge);
-  transition-duration: 0.03s;
-}
-.button[data-lit] i {
-  background: #fff6c2;
-  box-shadow: 0 0 0 0.45em #ffe14d;
 }
