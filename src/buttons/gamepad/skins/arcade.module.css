@@ -1,0 +1,99 @@
+/* アーケードの操作盤。黒い板に、ふくらんだ大きなボタンが6つ */
+.body {
+  position: relative;
+  width: 40em;
+  height: 24em;
+  border-radius: 1em;
+  background:
+    repeating-linear-gradient(45deg, #fff0 0 0.5em, #ffffff08 0.5em 0.6em),
+    linear-gradient(170deg, #2a2e36, #101216);
+  box-shadow:
+    inset 0 0 0 0.2em #ffffff20,
+    inset 0 0 0 0.5em #000,
+    0 0.9em 0 #050506,
+    0.6em 2em 1.4em #0007;
+}
+.cap {
+  display: grid;
+  place-items: center;
+}
+.menu {
+  position: absolute;
+  left: 3.6em;
+  top: 3.4em;
+}
+.menuButton {
+  width: 6em;
+  height: 6em;
+  border-radius: 50%;
+  background: #000;
+  box-shadow: 0 0 0 0.3em #3a3f48;
+  display: grid;
+  place-items: center;
+}
+.menuButton .cap {
+  width: 4.6em;
+  height: 4.6em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #fff, #dfe3e8 55%, #a9b0b9);
+  box-shadow: 0 0.45em 0.3em #000b;
+  color: #22252b;
+  transform: translateY(-0.3em);
+  transition:
+    transform 0.08s,
+    box-shadow 0.08s;
+}
+.menuButton b {
+  font: 700 0.95em/1 Arial, sans-serif;
+}
+.menuButton[data-pressed] .cap {
+  transform: translateY(0.1em);
+  box-shadow: none;
+}
+.face {
+  position: absolute;
+  right: 2.8em;
+  top: 2.8em;
+  display: grid;
+  grid-template-columns: repeat(3, 7.4em);
+  gap: 1.4em 1.2em;
+}
+/* 板にはまった黒い輪 */
+.faceButton {
+  width: 7.4em;
+  height: 7.4em;
+  border-radius: 50%;
+  background: #000;
+  box-shadow:
+    0 0 0 0.3em #3a3f48,
+    inset 0 0.3em 0.5em #000;
+  display: grid;
+  place-items: center;
+}
+.faceButton .cap {
+  width: 5.8em;
+  height: 5.8em;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 26%,
+    color-mix(in srgb, var(--color), #fff 55%),
+    var(--color) 50%,
+    color-mix(in srgb, var(--color), #000 40%)
+  );
+  box-shadow:
+    0 0.7em 0.4em #000c,
+    inset 0 0.15em 0.15em #ffffff80;
+  color: #00000070;
+  transform: translateY(-0.5em);
+  transition:
+    transform 0.07s,
+    box-shadow 0.07s;
+}
+.faceButton b {
+  font: 700 1.8em/1 Arial, sans-serif;
+}
+.faceButton[data-pressed] .cap {
+  transform: translateY(0.1em);
+  box-shadow: inset 0 0.15em 0.15em #ffffff80;
+  transition-duration: 0.02s;
+}
