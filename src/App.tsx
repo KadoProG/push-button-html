@@ -1,30 +1,23 @@
-import { useCallback, useRef, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import styles from './App.module.css';
-import { Controls } from './components/Controls';
-import { Header } from './components/Header';
+import { Gallery } from './components/Gallery';
 import { HistorySidebar } from './components/HistorySidebar';
-import { Panel } from './components/Panel';
-import { useCarousel } from './hooks/useCarousel';
-import { PANELS } from './panels';
+import { Viewer } from './components/Viewer';
+import { router, useRoute } from './lib/router';
+import { PANEL_IDS, PANELS } from './panels';
 
-const PANEL_IDS = PANELS.map((panel) => panel.id);
+const SITE_NAME = '押したくなるボタン';
+
+export type PanelRecord = { count: number; message: string };
 
 export function App() {
-  const { scrollerRef, index, settled, goTo, step, isCurrent } = useCarousel(PANEL_IDS);
-  const [records, setRecords] = useState(() =>
+  const routeId = useRoute();
+  const index = routeId === null ? -1 : PANEL_IDS.indexOf(routeId);
+  // 一覧に戻っても回数が消えないよう、ここで持つ
+  const [records, setRecords] = useState<PanelRecord[]>(() =>
     PANELS.map((panel) => ({ count: 0, message: panel.hint })),
   );
   const [historyOpen, setHistoryOpen] = useState(false);
-  const [overlay, setOverlay] = useState<HTMLElement | null>(null);
-
-  // 設定の窓は、別の種類へ移ったら閉じる
-  const [sheetOpen, setSheetOpen] = useState(false);
-  const [sheetIndex, setSheetIndex] = useState(index);
-  if (sheetIndex !== index) {
-    setSheetIndex(index);
-    setSheetOpen(false);
-  }
-  const toggleSheet = useCallback(() => setSheetOpen((open) => !open), []);
   const historyButtonRef = useRef<HTMLButtonElement>(null);
 
   /** 種類ごとの回数とひとことを更新する */
@@ -36,46 +29,39 @@ export function App() {
     );
   }, []);
 
+  useEffect(() => {
+    // 以前の「#toilet」の形の URL は、新しい形へ移す。知らない id は一覧へ戻す
+    const tidy = () => {
+      const legacy = location.hash.slice(1);
+      if (routeId === null && PANEL_IDS.includes(legacy)) router.navigate(legacy, { replace: true });
+      else if (routeId !== null && index < 0) router.navigate(null, { replace: true });
+    };
+    tidy();
+    window.addEventListener('hashchange', tidy);
+    return () => window.removeEventListener('hashchange', tidy);
+  }, [routeId, index]);
+
+  useEffect(() => {
+    document.title = index < 0 ? SITE_NAME : `${PANELS[index].name} | ${SITE_NAME}`;
+  }, [index]);
+
+  const header = {
+    historyOpen,
+    historyButtonRef,
+    onToggleHistory: () => setHistoryOpen(!historyOpen),
+  };
   const closeHistory = () => {
     setHistoryOpen(false);
     historyButtonRef.current?.focus();
   };
 
-  const colors = { '--ink': PANELS[index].ink, '--on-ink': PANELS[index].onInk } as CSSProperties;
-
   return (
     <div className={styles.app}>
-      <div className={styles.main} style={colors} data-sheet={sheetOpen || undefined}>
-        <main ref={scrollerRef} className={styles.scroller} tabIndex={-1}>
-          {PANELS.map((panel, i) => (
-            <Panel
-              key={panel.id}
-              panel={panel}
-              index={i}
-              active={i === index}
-              record={record}
-              isCurrent={isCurrent}
-              overlay={overlay}
-              sheetOpen={i === index && sheetOpen}
-              onToggleSheet={toggleSheet}
-            />
-          ))}
-        </main>
-        <Header
-          historyOpen={historyOpen}
-          historyButtonRef={historyButtonRef}
-          onToggleHistory={() => setHistoryOpen(!historyOpen)}
-        />
-        <Controls
-          index={index}
-          settled={settled}
-          count={records[index].count}
-          message={records[index].message}
-          onStep={step}
-          onSelect={goTo}
-        />
-        <div ref={setOverlay} />
-      </div>
+      {routeId !== null && index >= 0 ? (
+        <Viewer routeId={routeId} records={records} record={record} header={header} />
+      ) : (
+        <Gallery records={records} header={header} />
+      )}
       {historyOpen && <HistorySidebar onClose={closeHistory} />}
     </div>
   );

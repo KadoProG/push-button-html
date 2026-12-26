@@ -190,3 +190,6 @@ export const PANELS: readonly PanelDef[] = [
     Component: EmergencyButtons,
   },
 ];
+
+/** URL に使う id の一覧 */
+export const PANEL_IDS: readonly string[] = PANELS.map((panel) => panel.id);

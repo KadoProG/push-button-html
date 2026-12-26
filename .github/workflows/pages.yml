@@ -25,7 +25,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run lint
-      - run: npm run build
+      # /buttons/<id> のような深いパスでも読み込めるよう、置き場所を絶対パスで教える
+      - run: npm run build -- --base=/${{ github.event.repository.name }}/
+      # GitHub Pages は、無いパスに 404.html を返す。同じ中身にしておけば、どのパスでも開ける
+      - run: cp dist/index.html dist/404.html
       - if: ${{ github.event_name != 'pull_request' && !github.event.repository.private }}
         uses: actions/upload-pages-artifact@v5
         with:

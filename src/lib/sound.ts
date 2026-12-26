@@ -6,6 +6,8 @@ export function setSoundEnabled(value: boolean) {
   enabled = value;
 }
 
+export const isSoundEnabled = () => enabled;
+
 /** 音を出せる状態なら AudioContext を返す。最初に鳴らすときに作る */
 function getContext(): AudioContext | null {
   if (!enabled) return null;

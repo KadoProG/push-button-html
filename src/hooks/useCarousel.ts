@@ -2,10 +2,16 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import { prefersReducedMotion } from '../lib/motion';
 
 /**
- * 横スクロールの切り替え。スワイプのほか、ホイール、←→キー、URL のハッシュで動く。
- * ids は再描画で変わらない配列を渡すこと。
+ * 横スクロールの切り替え。スワイプのほか、ホイール、←→キーで動く。
+ * routeId は URL が指している種類で、変わるとそこへ移る。
+ * 止まるたびに、表示している種類を onChange で知らせる。
+ * ids と onChange は、再描画で変わらないものを渡すこと。
  */
-export function useCarousel(ids: readonly string[]) {
+export function useCarousel(
+  ids: readonly string[],
+  routeId: string,
+  onChange: (id: string) => void,
+) {
   const scrollerRef = useRef<HTMLElement>(null);
   const [index, setIndex] = useState(0);
   const [settled, setSettled] = useState(0);
@@ -34,7 +40,7 @@ export function useCarousel(ids: readonly string[]) {
   const step = useCallback((delta: number) => goTo(goal.current + delta), [goTo]);
   const isCurrent = useCallback((i: number) => current.current === i, []);
 
-  // スクロールの位置を index に反映し、止まったらハッシュを書き換える
+  // スクロールの位置を index に反映し、止まったら知らせる
   useEffect(() => {
     const scroller = scrollerRef.current!;
     let endTimer: number | undefined;
@@ -47,7 +53,7 @@ export function useCarousel(ids: readonly string[]) {
       clearTimeout(endTimer);
       endTimer = window.setTimeout(() => {
         goal.current = current.current;
-        history.replaceState(null, '', `#${ids[current.current]}`);
+        onChange(ids[current.current]);
         setSettled((n) => n + 1);
       }, 160);
     };
@@ -56,18 +62,13 @@ export function useCarousel(ids: readonly string[]) {
       clearTimeout(endTimer);
       scroller.removeEventListener('scroll', onScroll);
     };
-  }, [ids]);
+  }, [ids, onChange]);
 
-  // ハッシュで指定された種類を開く
+  // URL が指している種類を開く。最初に開いたときと、「戻る」「進む」で変わったとき
   useLayoutEffect(() => {
-    const openHash = () => {
-      const i = ids.indexOf(location.hash.slice(1));
-      if (i >= 0) goTo(i, true);
-    };
-    openHash();
-    window.addEventListener('hashchange', openHash);
-    return () => window.removeEventListener('hashchange', openHash);
-  }, [ids, goTo]);
+    const i = ids.indexOf(routeId);
+    if (i >= 0 && i !== current.current) goTo(i, true);
+  }, [ids, routeId, goTo]);
 
   // 幅が変わっても同じ種類を表示し続ける。履歴を開いたときも幅が変わる
   useEffect(() => {
