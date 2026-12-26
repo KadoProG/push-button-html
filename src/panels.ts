@@ -7,6 +7,8 @@ import { CrossingButton } from './buttons/crossing/CrossingButton';
 import { CROSSING_OPTIONS } from './buttons/crossing/options';
 import { ElevatorButtons } from './buttons/elevator/ElevatorButtons';
 import { ELEVATOR_OPTIONS } from './buttons/elevator/options';
+import { Gamepad } from './buttons/gamepad/Gamepad';
+import { GAMEPAD_OPTIONS } from './buttons/gamepad/options';
 import { KeyboardButtons } from './buttons/keyboard/KeyboardButtons';
 import { KEYBOARD_OPTIONS } from './buttons/keyboard/options';
 import { PHONE_OPTIONS } from './buttons/phone/options';
@@ -164,5 +166,15 @@ export const PANELS: readonly PanelDef[] = [
     hint: '飲みたいものを選んでください',
     options: VENDING_OPTIONS,
     Component: VendingMachine,
+  },
+  {
+    id: 'gamepad',
+    name: 'ゲームコントローラー',
+    ink: 'light-dark(#22123f, #e6dcff)',
+    onInk: 'light-dark(#e6dcff, #221a38)',
+    background: 'light-dark(#b8a6e0, #221a38)',
+    hint: '好きなボタンを押してください',
+    options: GAMEPAD_OPTIONS,
+    Component: Gamepad,
   },
 ];
