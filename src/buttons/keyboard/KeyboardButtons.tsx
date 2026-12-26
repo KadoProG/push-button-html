@@ -1,23 +1,17 @@
 import { useEffect, useRef, useState } from 'react';
 import { PressButton } from '../../components/PressButton';
 import type { PressHandle } from '../../hooks/usePress';
-import { click, tone } from '../../lib/sound';
+import { readOptions } from '../../lib/options';
 import type { PanelProps } from '../../panels';
-import styles from './KeyboardButtons.module.css';
+import { KEYBOARD_OPTIONS } from './options';
+import { TYPES } from './types';
 
 const KEYS = [...'QWERTASDFG', ' ', 'Enter'];
 const MAX_LENGTH = 18;
 
-const shapeOf = (key: string) =>
-  key === ' ' ? styles.space : key === 'Enter' ? styles.enter : '';
-
-/** 同じ音が続かないよう、小さいキーは打つたびに少しだけ高さを変える */
-const downSound = (big: boolean) => {
-  click(big ? 1100 : 2300 + Math.random() * 500, 0.045, 0.9);
-  tone(big ? 130 : 210, 70, 0.05, 0.3);
-};
-
-export function KeyboardButtons({ hint, hit, isActive }: PanelProps) {
+export function KeyboardButtons({ hint, options, hit, isActive }: PanelProps) {
+  const type = TYPES[readOptions(KEYBOARD_OPTIONS, options).type];
+  const s = type.styles;
   const [text, setText] = useState('');
   const handles = useRef(new Map<string, PressHandle>());
 
@@ -56,33 +50,35 @@ export function KeyboardButtons({ hint, hit, isActive }: PanelProps) {
   }, [isActive]);
 
   const handleDown = (key: string, big: boolean) => {
-    downSound(big);
-    setText((t) => (key === 'Enter' ? '' : (t + key).slice(-MAX_LENGTH)));
-    hit(key === ' ' ? 'スペース' : key, key === 'Enter' ? 'ッターン！' : hint);
+    const enter = key === 'Enter';
+    type.downSound(big, enter);
+    setText((t) => (enter ? '' : (t + key).slice(-MAX_LENGTH)));
+    hit(key === ' ' ? 'スペース' : key, enter ? type.enterMessage : hint);
   };
 
   return (
-    <div className={styles.keyboard}>
-      <output className={styles.screen} aria-live="off">
+    <div className={s.keyboard}>
+      <output className={s.screen} aria-live="off">
         <span>{text}</span>
       </output>
-      <div className={styles.keys}>
+      <div className={s.keys}>
         {KEYS.map((key) => {
           const big = key === ' ' || key === 'Enter';
+          const shape = key === ' ' ? s.space : key === 'Enter' ? s.enter : '';
           return (
             <PressButton
               key={key}
-              className={`${styles.key} ${shapeOf(key)}`}
+              className={`${s.key} ${shape}`}
               aria-label={key === ' ' ? 'スペース' : key}
               pressRef={(handle) => {
                 if (handle) handles.current.set(key.toUpperCase(), handle);
                 else handles.current.delete(key.toUpperCase());
               }}
               onDown={() => handleDown(key, big)}
-              onUp={() => click(big ? 1900 : 3600, 0.025, 0.35)}
+              onUp={() => type.upSound(big)}
             >
-              <span>
-                <b>{key.trim()}</b>
+              <span className={s.cap}>
+                <b>{key === 'Enter' ? type.enterLabel : key.trim()}</b>
               </span>
             </PressButton>
           );
