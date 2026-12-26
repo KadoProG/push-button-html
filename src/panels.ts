@@ -1,4 +1,6 @@
 import type { ComponentType } from 'react';
+import { BellButtons } from './buttons/bell/BellButtons';
+import { BELL_OPTIONS } from './buttons/bell/options';
 import { BusButton } from './buttons/bus/BusButton';
 import { BUS_OPTIONS } from './buttons/bus/options';
 import { CrossingButton } from './buttons/crossing/CrossingButton';
@@ -140,5 +142,15 @@ export const PANELS: readonly PanelDef[] = [
     hint: 'つけたり消したり、どうぞ',
     options: SWITCH_OPTIONS,
     Component: LightSwitches,
+  },
+  {
+    id: 'bell',
+    name: '早押し・呼び鈴',
+    ink: 'light-dark(#3a1404, #ffe3d1)',
+    onInk: 'light-dark(#ffe3d1, #42200f)',
+    background: 'light-dark(#f3a071, #42200f)',
+    hint: '鳴らしたいときに、どうぞ',
+    options: BELL_OPTIONS,
+    Component: BellButtons,
   },
 ];

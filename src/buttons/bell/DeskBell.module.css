@@ -1,0 +1,61 @@
+.bell {
+  position: relative;
+  width: 30em;
+  height: 24em;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+}
+/* 叩くつまみ */
+.knob {
+  position: absolute;
+  top: 1.2em;
+  width: 3.6em;
+  height: 5em;
+  border-radius: 1.8em 1.8em 0.4em 0.4em;
+  background: linear-gradient(90deg, #6d747a, #fff 35%, #b9c0c5 60%, #585f65);
+  box-shadow: 0 0.2em 0.3em #0006;
+  transition: transform 0.1s;
+}
+.bell[data-pressed] .knob {
+  transform: translateY(1.6em);
+  transition-duration: 0.02s;
+}
+/* メッキの半球 */
+.dome {
+  position: relative;
+  width: 26em;
+  height: 14em;
+  border-radius: 13em 13em 0 0 / 14em 14em 0 0;
+  background:
+    radial-gradient(ellipse at 32% 22%, #fff 0 8%, #fff0 30%),
+    linear-gradient(90deg, #5f666c, #eef1f3 28%, #aab2b8 55%, #f6f8f9 72%, #4f565c);
+  box-shadow: inset 0 -0.6em 0.8em #00000040;
+  transform-origin: 50% 100%;
+}
+.dome[data-ringing] {
+  animation: ring 0.5s ease-out;
+}
+@keyframes ring {
+  15% {
+    transform: rotate(-1.6deg);
+  }
+  35% {
+    transform: rotate(1.3deg);
+  }
+  55% {
+    transform: rotate(-0.8deg);
+  }
+  75% {
+    transform: rotate(0.4deg);
+  }
+}
+.base {
+  width: 30em;
+  height: 2.6em;
+  border-radius: 0.6em 0.6em 1.3em 1.3em;
+  background: linear-gradient(#3a3a3e, #0e0e10);
+  box-shadow:
+    inset 0 0.15em 0 #ffffff40,
+    0.6em 1em 1.2em #0006;
+}
