@@ -1,5 +1,8 @@
 /* 角ばった初期の形。ステンレスの帯で囲まれ、電源は上の面、音量は丸いボタン */
 .phone {
+  --wallpaper:
+    radial-gradient(circle at 75% 88%, #ffd36e 0 18%, #0000 18.4%),
+    linear-gradient(165deg, #1b3f8f, #4d7fe0 45%, #ff8f7a 80%);
   width: 19.6em;
   height: 36em;
   margin-top: 2.4em;

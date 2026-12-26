@@ -5,6 +5,7 @@ import { useTimers } from '../../hooks/useTimers';
 import { readOptions } from '../../lib/options';
 import { click, tone } from '../../lib/sound';
 import type { PanelProps } from '../../panels';
+import { AndroidPowerMenu } from './AndroidPowerMenu';
 import { HomeScreen } from './HomeScreen';
 import { LockScreen } from './LockScreen';
 import { PHONE_OPTIONS } from './options';
@@ -18,6 +19,9 @@ type Mode = 'lock' | 'home' | 'sleep' | 'menu' | 'off' | 'boot';
 const LONG_PRESS_MS = 900;
 const BOOT_MS = 2200;
 const VOLUME_SHOWN_MS = 1200;
+
+/** 待ち受け画面の下に出す案内 */
+const LOCK_NOTES = { none: undefined, button: 'ホームボタンを押して開く', nav: '○ を押して開く' };
 
 const clickSound = () => {
   click(1500, 0.03, 0.7);
@@ -39,7 +43,7 @@ function Phone({ type, color, hit, say }: Props) {
   const s = type.styles;
   const hint = `${type.powerPlace}を押す。長押しで電源オフ`;
 
-  // 世代によって電源の場所が違うので、最初のひとことを出し直す
+  // 機種によって電源の場所が違うので、最初のひとことを出し直す
   useEffect(() => say(hint), [say, hint]);
 
   const handleLongPress = () => {
@@ -54,7 +58,11 @@ function Phone({ type, color, hit, say }: Props) {
     } else {
       setMenuCount((n) => n + 1);
       setMode('menu');
-      say('右へスライドすると電源が切れます');
+      say(
+        type.powerMenu === 'slider'
+          ? '右へスライドすると電源が切れます'
+          : '「電源を切る」か「再起動」を選べます',
+      );
     }
   };
 
@@ -108,6 +116,30 @@ function Phone({ type, color, hit, say }: Props) {
     else if (current === 'sleep' || current === 'menu') setMode('lock');
   };
 
+  /** 「戻る」と「履歴」。開けるアプリが無いので、ひとことだけ返す */
+  const handleNav = (label: string, message: string) => {
+    type.homeSound();
+    hit(label, getMode() === 'off' ? '電源が切れています' : message);
+    if (getMode() === 'menu') setMode('lock');
+  };
+
+  const powerOff = () => {
+    setMode('off');
+    say('電源を切りました。長押しで起動');
+  };
+  const cancelMenu = () => {
+    setMode('lock');
+    say(hint);
+  };
+  const restart = () => {
+    setMode('boot');
+    say('再起動しています');
+    after(BOOT_MS, () => {
+      setMode('lock');
+      say('おかえりなさい');
+    });
+  };
+
   const changeVolume = (delta: number) => {
     clickSound();
     hit(delta > 0 ? '音量を上げる' : '音量を下げる');
@@ -146,23 +178,17 @@ function Phone({ type, color, hit, say }: Props) {
       <div className={s.body} />
       <div className={`${layout.screen} ${s.screen}`}>
         <div {...layer('lock')}>
-          <LockScreen note={type.hasHomeButton ? 'ホームボタンを押して開く' : undefined} />
+          <LockScreen note={LOCK_NOTES[type.homeKind]} />
         </div>
         <div {...layer('home')}>
           <HomeScreen />
         </div>
         <div {...layer('menu')}>
-          <PowerOffMenu
-            key={menuCount}
-            onPowerOff={() => {
-              setMode('off');
-              say('電源を切りました。長押しで起動');
-            }}
-            onCancel={() => {
-              setMode('lock');
-              say(hint);
-            }}
-          />
+          {type.powerMenu === 'slider' ? (
+            <PowerOffMenu key={menuCount} onPowerOff={powerOff} onCancel={cancelMenu} />
+          ) : (
+            <AndroidPowerMenu onPowerOff={powerOff} onRestart={restart} onCancel={cancelMenu} />
+          )}
         </div>
         <div {...layer('boot')}>
           <i className={layout.spinner} />
@@ -171,10 +197,37 @@ function Phone({ type, color, hit, say }: Props) {
           <i style={{ height: `${volume}%` }} />
         </span>
       </div>
-      {/* 最新では画面の上の黒い島、それ以外では受話口 */}
+      {/* 画面の上の黒い島やカメラの穴。縁のある機種では受話口 */}
       <span className={s.notch} />
-      {type.hasHomeButton && (
+      {type.homeKind === 'button' && (
         <PressButton className={s.home} aria-label="ホームボタン" onDown={handleHome} />
+      )}
+      {type.homeKind === 'nav' && (
+        <div className={s.nav}>
+          <PressButton
+            className={s.navButton}
+            aria-label="戻る"
+            onDown={() => handleNav('戻る', '戻る先がありません')}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16 5 7 12l9 7z" />
+            </svg>
+          </PressButton>
+          <PressButton className={s.navButton} aria-label="ホームボタン" onDown={handleHome}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="7" />
+            </svg>
+          </PressButton>
+          <PressButton
+            className={s.navButton}
+            aria-label="履歴"
+            onDown={() => handleNav('履歴', '最近使ったアプリはありません')}
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="6" y="6" width="12" height="12" rx="1" />
+            </svg>
+          </PressButton>
+        </div>
       )}
     </div>
   );
@@ -182,6 +235,6 @@ function Phone({ type, color, hit, say }: Props) {
 
 export function PhoneButtons(props: PanelProps) {
   const { type, color } = readOptions(PHONE_OPTIONS, props.options);
-  // 世代を変えたら、電源の入った状態から作り直す
+  // 機種を変えたら、電源の入った状態から作り直す
   return <Phone key={type} type={TYPES[type]} color={color} {...props} />;
 }

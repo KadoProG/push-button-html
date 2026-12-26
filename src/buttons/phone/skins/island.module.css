@@ -1,5 +1,8 @@
 /* 最新の形。全面が画面で、上に黒い島がある。電源は右、音量は左 */
 .phone {
+  --wallpaper:
+    radial-gradient(circle at 75% 88%, #ffd36e 0 18%, #0000 18.4%),
+    linear-gradient(165deg, #1b3f8f, #4d7fe0 45%, #ff8f7a 80%);
   width: 21.4em;
   height: 40em;
 }

@@ -1,0 +1,74 @@
+/* いまの Android。全面が画面で、上にカメラの丸い穴。電源も音量も右の側面にある */
+.phone {
+  --wallpaper:
+    radial-gradient(circle at 20% 85%, #f2c94c 0 22%, #0000 22.4%),
+    radial-gradient(circle at 85% 30%, #6fcf97 0 30%, #0000 30.4%),
+    linear-gradient(160deg, #0f3d3e, #1f6f63 55%, #2c8a7a);
+  width: 21em;
+  height: 40em;
+}
+.body {
+  position: absolute;
+  inset: 0;
+  border-radius: 2.8em;
+  background: var(--metal);
+  box-shadow: 1em 1.2em 1.4em #0004;
+}
+.screen {
+  inset: 0.6em;
+  border-radius: 2.3em;
+}
+/* カメラの穴 */
+.notch {
+  position: absolute;
+  top: 1.7em;
+  left: 50%;
+  width: 1.3em;
+  height: 1.3em;
+  margin-left: -0.65em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #2a2f3a, #000 60%);
+}
+
+/* 側面のボタン。押しやすいよう、見た目より広い範囲で反応する */
+.button {
+  position: absolute;
+  right: -4.4em;
+  width: 5.4em;
+}
+.button::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2em;
+  background: linear-gradient(90deg, var(--nub-dark), var(--nub-light) 60%, var(--nub-dark));
+  transition: transform 0.12s;
+}
+.power {
+  top: 8.4em;
+  height: 4.6em;
+}
+.power::before {
+  border-radius: 0.6em;
+}
+/* 音量は、上下がつながった1本のボタン */
+.volumeUp {
+  top: 14.6em;
+  height: 4.4em;
+}
+.volumeUp::before {
+  border-radius: 0.6em 0.6em 0 0;
+}
+.volumeDown {
+  top: 19em;
+  height: 4.4em;
+}
+.volumeDown::before {
+  border-radius: 0 0 0.6em 0.6em;
+}
+.button[data-pressed]::before {
+  transform: translateX(-0.75em);
+  transition-duration: 0.03s;
+}

@@ -1,0 +1,46 @@
+.menu {
+  height: 100%;
+  background: #000000c0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.6em;
+}
+.card {
+  display: flex;
+  gap: 1em;
+  padding: 1.2em;
+  border-radius: 2em;
+  background: #2b2f36;
+}
+.item {
+  width: 6.4em;
+  min-height: 44px;
+  padding: 1em 0 0.8em;
+  border-radius: 1.4em;
+  background: #3d4350;
+  display: grid;
+  justify-items: center;
+  gap: 0.5em;
+}
+.item svg {
+  width: 2.6em;
+  fill: none;
+  stroke: #a8c7fa;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.item span {
+  font-size: 1.05em;
+  white-space: nowrap;
+}
+.cancel {
+  min-height: 44px;
+  padding: 0 1.6em;
+  border-radius: 3em;
+  background: #ffffff26;
+}
+.cancel span {
+  font-size: 1.3em;
+}

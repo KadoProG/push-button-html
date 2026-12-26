@@ -1,8 +1,7 @@
 .lock {
   height: 100%;
-  background:
-    radial-gradient(circle at 75% 88%, #ffd36e 0 18%, #0000 18.4%),
-    linear-gradient(165deg, #1b3f8f, #4d7fe0 45%, #ff8f7a 80%);
+  /* 壁紙は機種ごとに変わる。--wallpaper は skins/ の CSS が入れる */
+  background: var(--wallpaper);
   overflow: hidden;
 }
 .date {

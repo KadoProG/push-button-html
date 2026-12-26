@@ -89,7 +89,7 @@ export const PANELS: readonly PanelDef[] = [
   },
   {
     id: 'phone',
-    name: 'iPhone の電源',
+    name: 'スマホの電源',
     ink: 'light-dark(#4a1420, #ffdbe1)',
     onInk: 'light-dark(#ffdbe1, #4a1f2a)',
     background: 'light-dark(#f7b3bd, #4a1f2a)',
