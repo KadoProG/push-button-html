@@ -1,0 +1,121 @@
+.estop {
+  width: 30em;
+  height: 38em;
+  display: grid;
+  grid-template-rows: 7em minmax(0, 1fr);
+  gap: 2em;
+  justify-items: center;
+}
+/* 機械の運転の表示。動いている間は歯車が回り、緑のランプが灯る */
+.status {
+  width: 26em;
+  padding: 0 1.6em;
+  border-radius: 0.6em;
+  background: linear-gradient(#2a2e34, #15181c);
+  box-shadow:
+    inset 0 0 0 0.12em #ffffff25,
+    0.5em 0.8em 1em #0005;
+  color: #dfe5ea;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.2em;
+}
+.status svg {
+  width: 4em;
+  fill: #9aa3ab;
+  animation: turn 2s linear infinite;
+}
+@keyframes turn {
+  to {
+    rotate: 1turn;
+  }
+}
+.status b {
+  font-size: 2.4em;
+  line-height: 1;
+}
+.status i {
+  width: 2em;
+  height: 2em;
+  border-radius: 50%;
+  background: #3dff8f;
+  box-shadow: 0 0 1em #3dff8f;
+}
+.status[data-stopped] svg {
+  animation-play-state: paused;
+}
+.status[data-stopped] i {
+  background: #ff3b2f;
+  box-shadow: 0 0 1em #ff3b2f;
+}
+/* 黄色い箱 */
+.box {
+  width: 24em;
+  border-radius: 1.2em;
+  background: linear-gradient(160deg, #ffe14d, #f5c400 55%, #d6a600);
+  box-shadow:
+    inset 0 0.25em 0 #fff8,
+    inset 0 -0.6em 0.8em #00000026,
+    0.8em 1.2em 1.6em #0006;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 1.6em;
+  color: #1c1c1c;
+}
+.title {
+  font-size: 2.6em;
+  line-height: 1;
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+}
+/* 軸のまわりの黒い輪 */
+.button {
+  width: 17em;
+  height: 17em;
+  border-radius: 50%;
+  background: radial-gradient(circle, #555 0 38%, #1a1a1a 40%);
+  box-shadow: inset 0 0.3em 0.6em #000a;
+  display: grid;
+  place-items: center;
+}
+/* きのこの傘。押すと沈んだままになる */
+.head {
+  display: grid;
+  place-items: center;
+  width: 15em;
+  height: 15em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 26%, #ff8a75, #e8281e 45%, #a3150d 85%);
+  box-shadow:
+    0 1.6em 1em #000a,
+    inset 0 0.3em 0.3em #ffd0c4,
+    inset 0 -0.6em 0.8em #7a0c06;
+  transform: translateY(-1.2em);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+.head svg {
+  width: 8em;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: rotate 0.3s;
+}
+.button[data-lit] .head {
+  transform: translateY(0);
+  box-shadow:
+    0 0.3em 0.3em #000a,
+    inset 0 0.3em 0.3em #ffd0c4,
+    inset 0 -0.6em 0.8em #7a0c06;
+}
+.button[data-lit] .head svg {
+  rotate: -60deg;
+}
+.button[data-pressed] .head {
+  transition-duration: 0.03s;
+}
