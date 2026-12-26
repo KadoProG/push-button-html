@@ -19,6 +19,8 @@ import { TOILET_OPTIONS } from './buttons/toilet/options';
 import { ToiletButtons } from './buttons/toilet/ToiletButtons';
 import { TRAIN_OPTIONS } from './buttons/train/options';
 import { TrainDoorButtons } from './buttons/train/TrainDoorButtons';
+import { VENDING_OPTIONS } from './buttons/vending/options';
+import { VendingMachine } from './buttons/vending/VendingMachine';
 import type { OptionDef, Options } from './lib/options';
 
 /** 各ボタンの部品が受け取るもの。関数はどれも再描画で変わらない */
@@ -152,5 +154,15 @@ export const PANELS: readonly PanelDef[] = [
     hint: '鳴らしたいときに、どうぞ',
     options: BELL_OPTIONS,
     Component: BellButtons,
+  },
+  {
+    id: 'vending',
+    name: '自動販売機',
+    ink: 'light-dark(#10263f, #dbe9fb)',
+    onInk: 'light-dark(#dbe9fb, #16202e)',
+    background: 'light-dark(#a9c4e6, #16202e)',
+    hint: '飲みたいものを選んでください',
+    options: VENDING_OPTIONS,
+    Component: VendingMachine,
   },
 ];
