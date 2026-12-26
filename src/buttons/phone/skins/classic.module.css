@@ -1,0 +1,123 @@
+/* 角ばった初期の形。ステンレスの帯で囲まれ、電源は上の面、音量は丸いボタン */
+.phone {
+  width: 19.6em;
+  height: 36em;
+  margin-top: 2.4em;
+}
+.body {
+  position: absolute;
+  inset: 0;
+  border-radius: 2.9em;
+  /* 帯の切れ目（アンテナの継ぎ目） */
+  background:
+    linear-gradient(#0000 5.4em, #2a2a2d 5.4em 5.65em, #0000 5.65em) left / 0.5em 100% no-repeat,
+    linear-gradient(#0000 5.4em, #2a2a2d 5.4em 5.65em, #0000 5.65em) right / 0.5em 100% no-repeat,
+    linear-gradient(90deg, #7f858a, #f4f5f6 4%, #b6babe 8% 92%, #f4f5f6 96%, #7f858a);
+  box-shadow: 1em 1.2em 1.4em #0004;
+}
+/* 前面のガラス */
+.body::after {
+  content: '';
+  position: absolute;
+  inset: 0.5em;
+  border-radius: 2.5em;
+  background: linear-gradient(120deg, #ffffff38, #fff0 28%, #fff0 60%, #ffffff14 61%, #fff0 75%),
+    var(--face);
+}
+.screen {
+  inset: 5.8em 1.5em 6.4em;
+}
+/* 受話口 */
+.notch {
+  position: absolute;
+  top: 2.9em;
+  left: 50%;
+  width: 3.4em;
+  height: 0.55em;
+  margin-left: -1.7em;
+  border-radius: 0.3em;
+  background: #2a2a2d;
+  box-shadow: inset 0 0.1em 0.1em #000;
+}
+/* カチッと沈むホームボタン。真ん中に角の丸い四角の印 */
+.home {
+  position: absolute;
+  left: 50%;
+  bottom: 1.2em;
+  width: 4.2em;
+  height: 4.2em;
+  margin-left: -2.1em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 25%, #4a4a4e, #101012 70%);
+  box-shadow:
+    0 0 0 0.1em #00000080,
+    inset 0 0.12em 0.1em #ffffff40;
+  transition: transform 0.1s;
+}
+.home::after {
+  content: '';
+  position: absolute;
+  inset: 1.3em;
+  border: 0.16em solid #9a9a9e;
+  border-radius: 0.36em;
+}
+.home[data-pressed] {
+  transform: scale(0.94);
+  background: radial-gradient(circle at 50% 25%, #2c2c2f, #050506 70%);
+  transition-duration: 0.03s;
+}
+
+.button {
+  position: absolute;
+}
+.button::before {
+  content: '';
+  position: absolute;
+  background: linear-gradient(90deg, var(--nub-dark), var(--nub-light) 60%, var(--nub-dark));
+  transition: transform 0.12s;
+}
+/* 上の面にある電源ボタン */
+.power {
+  top: -3.4em;
+  right: 1.8em;
+  width: 6em;
+  height: 4.4em;
+}
+.power::before {
+  left: 0.6em;
+  right: 0.6em;
+  bottom: 0;
+  height: 2em;
+  border-radius: 0.6em;
+  background: linear-gradient(var(--nub-dark), var(--nub-light) 60%, var(--nub-dark));
+}
+.volumeUp,
+.volumeDown {
+  left: -4.4em;
+  width: 5.4em;
+  height: 4em;
+}
+.volumeUp {
+  top: 8.4em;
+}
+.volumeDown {
+  top: 12.8em;
+}
+.volumeUp::before,
+.volumeDown::before {
+  right: 0;
+  top: 0.6em;
+  bottom: 0.6em;
+  width: 2em;
+  border-radius: 1em;
+}
+.button[data-pressed]::before {
+  transition-duration: 0.03s;
+}
+.power[data-pressed]::before {
+  transform: translateY(0.75em);
+}
+.volumeUp[data-pressed]::before,
+.volumeDown[data-pressed]::before {
+  transform: translateX(0.75em);
+}

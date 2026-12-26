@@ -5,6 +5,7 @@ import { ElevatorButtons } from './buttons/elevator/ElevatorButtons';
 import { ELEVATOR_OPTIONS } from './buttons/elevator/options';
 import { KeyboardButtons } from './buttons/keyboard/KeyboardButtons';
 import { KEYBOARD_OPTIONS } from './buttons/keyboard/options';
+import { PHONE_OPTIONS } from './buttons/phone/options';
 import { PhoneButtons } from './buttons/phone/PhoneButtons';
 import { RED_OPTIONS } from './buttons/red/options';
 import { RedButton } from './buttons/red/RedButton';
@@ -91,7 +92,7 @@ export const PANELS: readonly PanelDef[] = [
     onInk: 'light-dark(#ffdbe1, #4a1f2a)',
     background: 'light-dark(#f7b3bd, #4a1f2a)',
     hint: '右の側面を押す。長押しで電源オフ',
-    options: [],
+    options: PHONE_OPTIONS,
     Component: PhoneButtons,
   },
   {

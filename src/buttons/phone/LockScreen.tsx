@@ -1,11 +1,6 @@
 import { useEffect, useState } from 'react';
 import styles from './LockScreen.module.css';
 
-type Props = {
-  volume: number;
-  showVolume: boolean;
-};
-
 const DAYS = '日月火水木金土';
 
 function useNow() {
@@ -17,8 +12,8 @@ function useNow() {
   return now;
 }
 
-/** 時計の出ている待ち受け画面 */
-export function LockScreen({ volume, showVolume }: Props) {
+/** 時計の出ている待ち受け画面。note は、画面の下に出す案内 */
+export function LockScreen({ note }: { note?: string }) {
   const now = useNow();
   return (
     <div className={styles.lock}>
@@ -28,9 +23,7 @@ export function LockScreen({ volume, showVolume }: Props) {
       <b className={styles.clock}>
         {`${now.getHours()}:${String(now.getMinutes()).padStart(2, '0')}`}
       </b>
-      <span className={styles.volume} data-show={showVolume || undefined}>
-        <i style={{ height: `${volume}%` }} />
-      </span>
+      {note && <small className={styles.note}>{note}</small>}
     </div>
   );
 }

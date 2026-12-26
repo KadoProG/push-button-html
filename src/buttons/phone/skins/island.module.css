@@ -1,0 +1,75 @@
+/* 最新の形。全面が画面で、上に黒い島がある。電源は右、音量は左 */
+.phone {
+  width: 21.4em;
+  height: 40em;
+}
+.body {
+  position: absolute;
+  inset: 0;
+  border-radius: 3.6em;
+  background: var(--metal);
+  box-shadow: 1em 1.2em 1.4em #0004;
+}
+.screen {
+  inset: 0.7em;
+  border-radius: 3em;
+}
+.notch {
+  position: absolute;
+  top: 2.4em;
+  left: 50%;
+  width: 6em;
+  height: 1.7em;
+  margin-left: -3em;
+  border-radius: 1em;
+  background: #000;
+}
+
+/* 側面のボタン。押しやすいよう、見た目より広い範囲で反応する */
+.button {
+  position: absolute;
+  width: 5.4em;
+}
+.button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2em;
+  border-radius: 0.6em;
+  background: linear-gradient(90deg, var(--nub-dark), var(--nub-light) 60%, var(--nub-dark));
+  transition: transform 0.12s;
+}
+.power {
+  right: -4.4em;
+  top: 11em;
+  height: 8.4em;
+}
+.power::before {
+  left: 0;
+}
+.volumeUp,
+.volumeDown {
+  left: -4.4em;
+  height: 5em;
+}
+.volumeUp {
+  top: 9.6em;
+}
+.volumeDown {
+  top: 15.8em;
+}
+.volumeUp::before,
+.volumeDown::before {
+  right: 0;
+}
+.button[data-pressed]::before {
+  transition-duration: 0.03s;
+}
+.power[data-pressed]::before {
+  transform: translateX(-0.75em);
+}
+.volumeUp[data-pressed]::before,
+.volumeDown[data-pressed]::before {
+  transform: translateX(0.75em);
+}

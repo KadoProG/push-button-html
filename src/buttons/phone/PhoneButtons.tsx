@@ -1,14 +1,19 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { PressButton } from '../../components/PressButton';
 import { useLiveState } from '../../hooks/useLiveState';
 import { useTimers } from '../../hooks/useTimers';
+import { readOptions } from '../../lib/options';
 import { click, tone } from '../../lib/sound';
 import type { PanelProps } from '../../panels';
+import { HomeScreen } from './HomeScreen';
 import { LockScreen } from './LockScreen';
-import styles from './PhoneButtons.module.css';
+import { PHONE_OPTIONS } from './options';
+import layout from './PhoneButtons.module.css';
 import { PowerOffMenu } from './PowerOffMenu';
+import { TYPES, type PhoneType } from './types';
 
-type Mode = 'on' | 'sleep' | 'menu' | 'off' | 'boot';
+/** lock: 待ち受け / home: ホーム画面 / sleep: 画面が消えている / menu: 電源を切る画面 */
+type Mode = 'lock' | 'home' | 'sleep' | 'menu' | 'off' | 'boot';
 
 const LONG_PRESS_MS = 900;
 const BOOT_MS = 2200;
@@ -19,8 +24,10 @@ const clickSound = () => {
   tone(170, 80, 0.04, 0.3);
 };
 
-export function PhoneButtons({ hint, hit, say }: PanelProps) {
-  const [mode, setMode, getMode] = useLiveState<Mode>('on');
+type Props = PanelProps & { type: PhoneType; color: string };
+
+function Phone({ type, color, hit, say }: Props) {
+  const [mode, setMode, getMode] = useLiveState<Mode>('lock');
   const [volume, setVolume, getVolume] = useLiveState(50);
   const [showVolume, setShowVolume] = useState(false);
   /** 電源を切る画面を開いた回数。key に使い、開くたびに作り直す */
@@ -29,6 +36,11 @@ export function PhoneButtons({ hint, hit, say }: PanelProps) {
   const wasLongPress = useRef(false);
   const cancelLongPress = useRef<() => void>(undefined);
   const cancelHideVolume = useRef<() => void>(undefined);
+  const s = type.styles;
+  const hint = `${type.powerPlace}を押す。長押しで電源オフ`;
+
+  // 世代によって電源の場所が違うので、最初のひとことを出し直す
+  useEffect(() => say(hint), [say, hint]);
 
   const handleLongPress = () => {
     wasLongPress.current = true;
@@ -36,7 +48,7 @@ export function PhoneButtons({ hint, hit, say }: PanelProps) {
       setMode('boot');
       say('起動しています');
       after(BOOT_MS, () => {
-        setMode('on');
+        setMode('lock');
         say('おかえりなさい');
       });
     } else {
@@ -48,14 +60,15 @@ export function PhoneButtons({ hint, hit, say }: PanelProps) {
 
   const handleShortPress = () => {
     switch (getMode()) {
-      case 'on':
+      case 'lock':
+      case 'home':
         setMode('sleep');
         click(3000, 0.06, 0.4);
         say('画面を消しました');
         break;
       case 'sleep':
       case 'menu':
-        setMode('on');
+        setMode('lock');
         say(hint);
         break;
       case 'off':
@@ -79,10 +92,26 @@ export function PhoneButtons({ hint, hit, say }: PanelProps) {
     if (!wasLongPress.current) handleShortPress();
   };
 
+  const handleHome = () => {
+    type.homeSound();
+    const messages: Record<Mode, string> = {
+      lock: 'ホーム画面を開きました',
+      home: 'ここがホーム画面です',
+      sleep: '画面をつけました',
+      menu: hint,
+      off: `電源が切れています。${type.powerPlace}を長押しで起動`,
+      boot: '起動しています',
+    };
+    const current = getMode();
+    hit('ホームボタン', messages[current]);
+    if (current === 'lock') setMode('home');
+    else if (current === 'sleep' || current === 'menu') setMode('lock');
+  };
+
   const changeVolume = (delta: number) => {
     clickSound();
     hit(delta > 0 ? '音量を上げる' : '音量を下げる');
-    if (getMode() !== 'on') return;
+    if (getMode() !== 'lock' && getMode() !== 'home') return;
     setVolume(Math.max(0, Math.min(100, getVolume() + delta)));
     setShowVolume(true);
     cancelHideVolume.current?.();
@@ -92,33 +121,35 @@ export function PhoneButtons({ hint, hit, say }: PanelProps) {
 
   /** 画面を重ねておき、いまのものだけを見せる。sleep と off はどれも出さず、真っ暗にする */
   const layer = (target: Mode) => ({
-    className: styles.layer,
+    className: layout.layer,
     'data-show': mode === target || undefined,
   });
 
   return (
-    <div className={styles.phone}>
+    <div className={`${layout.phone} ${s.phone}`} data-color={color}>
       <PressButton
-        className={`${styles.button} ${styles.power}`}
-        aria-label="電源（サイドボタン）"
+        className={`${s.button} ${s.power}`}
+        aria-label="電源"
         onDown={handlePowerDown}
         onUp={handlePowerUp}
       />
       <PressButton
-        className={`${styles.button} ${styles.volumeUp}`}
+        className={`${s.button} ${s.volumeUp}`}
         aria-label="音量を上げる"
         onDown={() => changeVolume(10)}
       />
       <PressButton
-        className={`${styles.button} ${styles.volumeDown}`}
+        className={`${s.button} ${s.volumeDown}`}
         aria-label="音量を下げる"
         onDown={() => changeVolume(-10)}
       />
-      <div className={styles.body} />
-      <div className={styles.screen}>
-        <span className={styles.island} />
-        <div {...layer('on')}>
-          <LockScreen volume={volume} showVolume={showVolume} />
+      <div className={s.body} />
+      <div className={`${layout.screen} ${s.screen}`}>
+        <div {...layer('lock')}>
+          <LockScreen note={type.hasHomeButton ? 'ホームボタンを押して開く' : undefined} />
+        </div>
+        <div {...layer('home')}>
+          <HomeScreen />
         </div>
         <div {...layer('menu')}>
           <PowerOffMenu
@@ -128,15 +159,29 @@ export function PhoneButtons({ hint, hit, say }: PanelProps) {
               say('電源を切りました。長押しで起動');
             }}
             onCancel={() => {
-              setMode('on');
+              setMode('lock');
               say(hint);
             }}
           />
         </div>
         <div {...layer('boot')}>
-          <i className={styles.spinner} />
+          <i className={layout.spinner} />
         </div>
+        <span className={layout.volume} data-show={showVolume || undefined}>
+          <i style={{ height: `${volume}%` }} />
+        </span>
       </div>
+      {/* 最新では画面の上の黒い島、それ以外では受話口 */}
+      <span className={s.notch} />
+      {type.hasHomeButton && (
+        <PressButton className={s.home} aria-label="ホームボタン" onDown={handleHome} />
+      )}
     </div>
   );
+}
+
+export function PhoneButtons(props: PanelProps) {
+  const { type, color } = readOptions(PHONE_OPTIONS, props.options);
+  // 世代を変えたら、電源の入った状態から作り直す
+  return <Phone key={type} type={TYPES[type]} color={color} {...props} />;
 }
