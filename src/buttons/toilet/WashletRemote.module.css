@@ -1,0 +1,144 @@
+/* つやのある白い樹脂のリモコン。上の段が主なボタン、下の段が水勢と流水音 */
+.remote {
+  width: 38em;
+  padding: 1.8em;
+  border-radius: 1.6em;
+  background: linear-gradient(170deg, #fff, #e6ebee);
+  box-shadow:
+    inset 0 0 0 0.12em #fff,
+    inset 0 -0.4em 0.8em #0000001a,
+    0.8em 1em 1.4em #0005;
+  display: grid;
+  gap: 1.5em;
+  color: #27323a;
+}
+.main {
+  display: grid;
+  grid-template-columns: 7.4em 7.4em 7.4em minmax(0, 1fr);
+  gap: 1em;
+}
+.key {
+  position: relative;
+  height: 9em;
+  border-radius: 1em;
+  background: linear-gradient(#f8fafb, #dde3e7);
+  box-shadow:
+    0 0.35em 0 #b4bdc3,
+    0 0.55em 0.5em #0003,
+    inset 0 0.1em 0 #fff;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.5em;
+  transform: translateY(-0.2em);
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+.key b {
+  font-size: 1.7em;
+  line-height: 1;
+}
+.key svg {
+  width: 3.4em;
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.key[data-pressed] {
+  transform: translateY(0.15em);
+  box-shadow:
+    0 0 0 #b4bdc3,
+    inset 0 0.1em 0 #fff;
+  transition-duration: 0.03s;
+}
+/* 動いている間に灯る、小さなランプ */
+.key[data-lit]::after {
+  content: '';
+  position: absolute;
+  top: 0.6em;
+  right: 0.6em;
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+  background: #3dff8f;
+  box-shadow: 0 0 0.6em #3dff8f;
+}
+.stop {
+  background: linear-gradient(#ffb85c, #f07f00);
+  box-shadow:
+    0 0.35em 0 #b05a00,
+    0 0.55em 0.5em #0003,
+    inset 0 0.1em 0 #ffe0b0;
+  color: #fff;
+}
+.stop b {
+  font-size: 3.4em;
+}
+.stop[data-pressed] {
+  box-shadow:
+    0 0 0 #b05a00,
+    inset 0 0.1em 0 #ffe0b0;
+}
+.oshiri svg {
+  stroke: #1f7fd6;
+}
+.bidet svg {
+  stroke: #e0559a;
+}
+
+.flush {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 0.4em 0.8em;
+  padding-left: 1em;
+  border-left: 0.12em solid #cfd6da;
+}
+.flush > span {
+  grid-column: span 2;
+  font-size: 1.3em;
+  line-height: 1.2;
+  text-align: center;
+}
+.flush .key {
+  height: auto;
+}
+.flush b {
+  font-size: 2.4em;
+}
+.silver {
+  background: linear-gradient(160deg, #fbfcfd, #aab3b9 60%, #d9dee1);
+}
+
+.sub {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+}
+.sub > span:first-child {
+  font-size: 1.4em;
+}
+.small {
+  width: 5em;
+  height: 4.4em;
+}
+.leds {
+  display: flex;
+  gap: 0.5em;
+}
+.leds i {
+  width: 1.1em;
+  height: 1.1em;
+  border-radius: 50%;
+  background: #c5ced4;
+  box-shadow: inset 0 0.1em 0.2em #0004;
+}
+.leds i[data-on] {
+  background: #39b8ff;
+  box-shadow: 0 0 0.6em #39b8ff;
+}
+.masking {
+  width: 9em;
+  margin-left: auto;
+}
