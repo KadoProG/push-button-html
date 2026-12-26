@@ -7,6 +7,7 @@ import { KeyboardButtons } from './buttons/keyboard/KeyboardButtons';
 import { PhoneButtons } from './buttons/phone/PhoneButtons';
 import { RED_OPTIONS } from './buttons/red/options';
 import { RedButton } from './buttons/red/RedButton';
+import { TRAIN_OPTIONS } from './buttons/train/options';
 import { TrainDoorButtons } from './buttons/train/TrainDoorButtons';
 import type { OptionDef, Options } from './lib/options';
 
@@ -69,7 +70,7 @@ export const PANELS: readonly PanelDef[] = [
     onInk: '#0a4f56',
     background: 'light-dark(#12808a, #0a3a40)',
     hint: 'ドアを開けてください',
-    options: [],
+    options: TRAIN_OPTIONS,
     Component: TrainDoorButtons,
   },
   {

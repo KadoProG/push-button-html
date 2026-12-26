@@ -1,0 +1,106 @@
+/* ローカル線の半自動ドア。塗装した鉄の箱に、ランプ入りの四角いボタン */
+.train {
+  --wall: linear-gradient(90deg, #c6be9c, #e6dfc2 50%, #c6be9c);
+  --sill: #5d5a50;
+  --door-ms: 2.2s;
+}
+.housing {
+  --screw: radial-gradient(circle, #6b6650 0 30%, #f3edd6 34% 55%, #0000 60%);
+  align-self: center;
+  height: 31em;
+  padding: 1.8em 0 1.6em;
+  border-radius: 0.5em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background:
+    var(--screw) 0.5em 0.5em / 0.9em 0.9em no-repeat,
+    var(--screw) calc(100% - 0.5em) 0.5em / 0.9em 0.9em no-repeat,
+    var(--screw) 0.5em calc(100% - 0.5em) / 0.9em 0.9em no-repeat,
+    var(--screw) calc(100% - 0.5em) calc(100% - 0.5em) / 0.9em 0.9em no-repeat,
+    linear-gradient(100deg, #b9b08e, #e3dcbf 40%, #c4bb99);
+  box-shadow:
+    inset 0 0 0 0.12em #f3edd6,
+    inset 0 0 0 0.26em #8f876880,
+    0.6em 0.8em 1.2em #0005;
+  color: #2a2718;
+}
+.title {
+  font-size: 1.4em;
+  line-height: 1.2;
+  padding: 0.2em 0.7em;
+  border: 0.1em solid #2a2718;
+  border-radius: 0.2em;
+  background: #f6f2e4;
+}
+.caption {
+  font-size: 1.45em;
+  line-height: 1.2;
+}
+.button {
+  display: grid;
+  justify-items: center;
+  gap: 0.5em;
+}
+.open {
+  --lens: #1fa55b;
+}
+.close {
+  --lens: #d23a2a;
+}
+/* クロムの四角い枠 */
+.ring {
+  display: grid;
+  place-items: center;
+  width: 8em;
+  height: 8em;
+  border-radius: 0.8em;
+  background: linear-gradient(160deg, #fafafa, #77787b 60%, #d0d0d2);
+  box-shadow:
+    0 0.1em 0.3em #000a,
+    inset 0 0 0 0.1em #3d3d40;
+}
+/* 色つきの透明な樹脂。押せるほうは、中のランプが灯る */
+.cap {
+  display: grid;
+  place-items: center;
+  width: 6.3em;
+  height: 6.3em;
+  border-radius: 0.5em;
+  background: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--lens), #fff 30%),
+    var(--lens) 50%,
+    color-mix(in srgb, var(--lens), #000 35%)
+  );
+  box-shadow:
+    0 0.4em 0.3em #0009,
+    inset 0 0 0 0.15em #ffffff50;
+  color: #ffffffd0;
+  filter: brightness(0.7) saturate(0.8);
+  transform: translateY(-0.25em);
+  transition:
+    transform 0.14s,
+    box-shadow 0.14s,
+    filter 0.3s;
+}
+.cap b {
+  font-size: 3.2em;
+  line-height: 1;
+}
+.ready .cap {
+  filter: none;
+  box-shadow:
+    0 0.4em 0.3em #0009,
+    inset 0 0 0 0.15em #ffffff50,
+    inset 0 0 1.4em #ffffff90,
+    0 0 1.2em var(--lens);
+}
+.button[data-pressed] .cap {
+  transform: translateY(0.15em);
+  transition-duration: 0.03s;
+}
+.button[data-lit] .cap {
+  filter: brightness(1.2);
+}
