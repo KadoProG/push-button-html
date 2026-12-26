@@ -1,10 +1,7 @@
 import { prefersReducedMotion } from '../../lib/motion';
 import { tone } from '../../lib/sound';
 import { Confetti } from './Confetti';
-
-/** ばね。damping を小さくすると、行き過ぎて跳ね返るようになる */
-const SPRING_DOWN = { stiffness: 3200, damping: 113 };
-const SPRING_UP = { stiffness: 1100, damping: 66 };
+import { SPRINGS, type Spring } from './looks';
 
 /** 押した深さ。0 が元の位置、1 が底 */
 const DEPTH = { hover: -0.05, pressed: 0.8, charged: 0.92 };
@@ -20,7 +17,15 @@ type Elements = {
   canvas: HTMLCanvasElement;
 };
 
-export type RedButtonLabel = '押す' | 'ぐぐ' | '放せ';
+/** idle: 押していない / pressed: 押している / charging: たまっている途中 / full: 満タン */
+export type RedButtonPhase = 'idle' | 'pressed' | 'charging' | 'full';
+
+export type MotionConfig = {
+  /** 押すとき・戻るときのばね。null なら一瞬で動かす */
+  springs: { down: Spring; up: Spring } | null;
+  /** 長押しでためるか */
+  charge: boolean;
+};
 
 /** 赤いボタンの沈み、ためのリング、紙吹雪。毎フレーム動くので、React の state を通さず直接描く */
 export class RedButtonMotion {
@@ -34,10 +39,12 @@ export class RedButtonMotion {
   private pressedAt = -1000;
   private frame = 0;
   private previous = 0;
+  private phase: RedButtonPhase = 'idle';
+  private config: MotionConfig = { springs: SPRINGS.smooth, charge: true };
 
   constructor(
     private el: Elements,
-    private onLabel: (label: RedButtonLabel) => void,
+    private onPhase: (phase: RedButtonPhase) => void,
   ) {
     this.confetti = new Confetti(el.canvas);
     addEventListener('resize', this.onResize);
@@ -48,10 +55,16 @@ export class RedButtonMotion {
     cancelAnimationFrame(this.frame);
   }
 
+  configure(config: MotionConfig) {
+    this.config = config;
+    this.wake();
+  }
+
   press() {
     this.isDown = true;
     this.isFull = false;
     this.pressedAt = performance.now();
+    this.setPhase('pressed');
     this.wake();
   }
 
@@ -60,7 +73,7 @@ export class RedButtonMotion {
     const { charge } = this;
     this.isDown = false;
     this.charge = 0;
-    this.onLabel('押す');
+    this.setPhase('idle');
     this.wake();
     return charge;
   }
@@ -78,6 +91,12 @@ export class RedButtonMotion {
 
   private onResize = () => this.confetti.resize();
 
+  private setPhase(phase: RedButtonPhase) {
+    if (phase === this.phase) return;
+    this.phase = phase;
+    this.onPhase(phase);
+  }
+
   /** 止まっているときは requestAnimationFrame を回さない */
   private wake() {
     if (this.frame) return;
@@ -89,7 +108,7 @@ export class RedButtonMotion {
     const dt = Math.min((now - this.previous) / 1000, 0.032);
     this.previous = now;
 
-    if (this.isDown) this.updateCharge(now);
+    if (this.isDown && this.config.charge) this.updateCharge(now);
     // 軽く叩いただけでも沈みが見えるよう、80ms は押したままにする
     const held = this.isDown || now < this.pressedAt + 80;
     const target = this.updatePosition(dt, held);
@@ -104,7 +123,7 @@ export class RedButtonMotion {
   private updateCharge(now: number) {
     const elapsed = now - this.pressedAt - CHARGE_DELAY;
     this.charge = Math.min(1, Math.max(0, elapsed / CHARGE_TIME));
-    if (this.charge > 0.02) this.onLabel(this.charge < 1 ? 'ぐぐ' : '放せ');
+    if (this.charge > 0.02) this.setPhase(this.charge < 1 ? 'charging' : 'full');
     if (this.charge >= 1 && !this.isFull) {
       this.isFull = true;
       tone(880, 1320, 0.18, 0.15, 'triangle');
@@ -118,12 +137,13 @@ export class RedButtonMotion {
         ? DEPTH.hover
         : 0;
 
-    if (prefersReducedMotion()) {
+    const { springs } = this.config;
+    if (!springs || prefersReducedMotion()) {
       this.position = held ? target : 0;
       this.velocity = 0;
       return this.position;
     }
-    const { stiffness, damping } = held ? SPRING_DOWN : SPRING_UP;
+    const { stiffness, damping } = held ? springs.down : springs.up;
     const steps = 4;
     const h = dt / steps;
     for (let i = 0; i < steps; i++) {

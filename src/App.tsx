@@ -45,7 +45,7 @@ export function App() {
 
   return (
     <div className={styles.app}>
-      <div className={styles.main} style={colors}>
+      <div className={styles.main} style={colors} data-sheet={sheetOpen || undefined}>
         <main ref={scrollerRef} className={styles.scroller} tabIndex={-1}>
           {PANELS.map((panel, i) => (
             <Panel

@@ -2,7 +2,7 @@
   position: absolute;
   bottom: 14px;
   left: 0;
-  right: 0;
+  right: var(--dock, 0px);
   padding-inline: max(16px, 4vw);
   display: grid;
   gap: 10px;
