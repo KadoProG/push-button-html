@@ -1,0 +1,79 @@
+/* 黒いガラスの板に、光る輪のタッチボタン。触れるだけなので、沈まない */
+.plate {
+  border-radius: 0.8em;
+  background:
+    linear-gradient(115deg, #fff0 28%, #ffffff14 36%, #fff0 46%),
+    linear-gradient(160deg, #1d2026, #0a0b0e 45%, #14161a);
+  box-shadow:
+    inset 0 0 0 0.08em #ffffff40,
+    inset 0 0 0 0.2em #000,
+    0.8em 1.2em 1.8em #0008;
+  color: #fff;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+.speaker {
+  width: 7.2em;
+  height: 1.6em;
+  background: radial-gradient(circle, #ffffff40 0 0.07em, #0000 0.1em) 0 0 / 0.36em 0.36em;
+}
+.alarm {
+  width: 5em;
+  height: 2.8em;
+  border-radius: 1.4em;
+  border: 0.12em solid #ffd23e;
+  color: #ffd23e;
+  display: grid;
+  place-items: center;
+  transition: background 0.2s;
+}
+.alarm span {
+  font-size: 1em;
+  font-weight: 700;
+}
+.alarm[data-pressed] {
+  background: #ffd23e;
+  color: #000;
+  transition-duration: 0.03s;
+}
+
+.button {
+  border: 0.12em solid #ffffff80;
+  background: #ffffff0a;
+  transition:
+    background 0.25s,
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+.cap {
+  display: grid;
+  place-items: center;
+}
+.cap b {
+  font-size: 2.3em;
+  font-weight: 300;
+  line-height: 1;
+}
+.cap svg {
+  width: 3em;
+  fill: currentColor;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.open {
+  border-color: #5fe3a1;
+  color: #5fe3a1;
+}
+.button[data-pressed] {
+  background: #ffffff45;
+  transition-duration: 0.03s;
+}
+.button[data-lit] {
+  border-color: #8fdcff;
+  background: #39b8ff30;
+  color: #d4f1ff;
+  box-shadow:
+    0 0 0 0.22em #39b8ff50,
+    0 0 1.3em #39b8ff,
+    inset 0 0 0.9em #39b8ff70;
+}

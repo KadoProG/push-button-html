@@ -1,77 +1,98 @@
 import { useEffect, useRef, useState } from 'react';
 import { PressButton } from '../../components/PressButton';
-import { bell, click, tone } from '../../lib/sound';
+import { readOptions } from '../../lib/options';
 import type { PanelProps } from '../../panels';
-import styles from './ElevatorButtons.module.css';
+import layout from './ElevatorButtons.module.css';
 import { ElevatorCar, INITIAL_VIEW } from './ElevatorCar';
+import { ELEVATOR_OPTIONS } from './options';
+import { SKINS, type Skin } from './skins';
 
 /** 実物と同じく、上の階ほど上に並べる */
-const FLOORS = [5, 6, 3, 4, 1, 2];
+const BUTTON_ORDER = [5, 6, 3, 4, 1, 2];
+const FLOORS = [1, 2, 3, 4, 5, 6];
 
-export function ElevatorButtons({ hint, hit, say, isActive }: PanelProps) {
+function DoorIcon({ open }: { open: boolean }) {
+  return (
+    <svg viewBox="0 0 40 24" aria-hidden="true">
+      <path d={open ? 'M15 4 5 12l10 8zM25 4l10 8-10 8z' : 'M5 4l10 8-10 8zM35 4 25 12l10 8z'} />
+      <path d="M20 2v20" />
+    </svg>
+  );
+}
+
+function Elevator({ skin, hint, hit, say, isActive }: PanelProps & { skin: Skin }) {
   const [view, setView] = useState(INITIAL_VIEW);
   const car = useRef<ElevatorCar>(null);
+  const s = skin.styles;
 
   useEffect(() => {
-    const c = new ElevatorCar(hint, {
-      onChange: setView,
-      onMessage: say,
-      onArrive: () => {
-        if (!isActive()) return;
-        bell(988);
-        bell(784, 0.28, 1.2);
+    const c = new ElevatorCar(
+      { hint, travelMs: skin.travelMs, doorMs: skin.doorMs, canCancel: skin.canCancel },
+      {
+        onChange: setView,
+        onMessage: say,
+        onArrive: () => isActive() && skin.arriveSound(),
       },
-    });
+    );
     car.current = c;
     return () => c.destroy();
-  }, [hint, say, isActive]);
+  }, [skin, hint, say, isActive]);
 
   const push = (label: string, action: (car: ElevatorCar) => void) => {
-    click(1800, 0.03, 0.5);
-    tone(1250, 1200, 0.07, 0.1);
+    skin.pressSound();
     hit(label);
     if (car.current) action(car.current);
   };
 
+  const door = (open: boolean) => (
+    <PressButton
+      className={`${layout.button} ${s.button} ${open ? s.open : s.close}`}
+      aria-label={open ? 'ひらく' : 'とじる'}
+      onDown={() => push(open ? '開' : '閉', (c) => (open ? c.openDoor() : c.closeDoor()))}
+    >
+      <span className={s.cap}>{skin.doorIcons ? <DoorIcon open={open} /> : <b>{open ? '開' : '閉'}</b>}</span>
+    </PressButton>
+  );
+
   return (
-    <div className={styles.panel}>
-      <output className={styles.display} aria-live="off">
-        <i>{view.arrow}</i>
-        <b>{view.floor}</b>
-      </output>
-      <div className={styles.buttons}>
-        {FLOORS.map((floor) => (
+    <div className={`${layout.plate} ${s.plate}`}>
+      <skin.Indicator view={view} floors={FLOORS} />
+      <div className={layout.service}>
+        <span className={s.speaker} />
+        <PressButton
+          className={s.alarm}
+          aria-label="非常呼び出し"
+          onDown={() => {
+            skin.alarmSound();
+            hit('非常', '非常ボタンです。いたずらに押してはいけません');
+          }}
+        >
+          <span>非常</span>
+        </PressButton>
+      </div>
+      <div className={layout.buttons}>
+        {BUTTON_ORDER.map((floor) => (
           <PressButton
             key={floor}
-            className={styles.button}
+            className={`${layout.button} ${s.button}`}
             aria-label={`${floor}階`}
             lit={view.calls.includes(floor)}
             onDown={() => push(`${floor}階`, (c) => c.toggle(floor))}
           >
-            <span>
+            <span className={s.cap}>
               <b>{floor}</b>
             </span>
           </PressButton>
         ))}
-        <PressButton
-          className={styles.button}
-          aria-label="ひらく"
-          onDown={() => push('開', (c) => c.openDoor())}
-        >
-          <span>
-            <b>開</b>
-          </span>
-        </PressButton>
-        <PressButton
-          className={styles.button}
-          aria-label="とじる"
-          onDown={() => push('閉', (c) => c.closeDoor())}
-        >
-          <span>
-            <b>閉</b>
-          </span>
-        </PressButton>
+        {door(true)}
+        {door(false)}
       </div>
     </div>
   );
+}
+
+export function ElevatorButtons(props: PanelProps) {
+  const { type } = readOptions(ELEVATOR_OPTIONS, props.options);
+  // タイプを変えたら、かごを1階に戻して作り直す
+  return <Elevator key={type} skin={SKINS[type]} {...props} />;
 }

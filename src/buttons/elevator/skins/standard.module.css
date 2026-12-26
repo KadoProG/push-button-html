@@ -1,0 +1,104 @@
+/* ヘアライン仕上げのステンレスに、樹脂の丸ボタン。押した階はオレンジに光る */
+.plate {
+  --screw: radial-gradient(circle, #6f777c 0 22%, #e3e6e8 26% 50%, #868e93 54% 62%, #0000 66%);
+  border-radius: 0.5em;
+  background:
+    var(--screw) 0.6em 0.6em / 0.9em 0.9em no-repeat,
+    var(--screw) calc(100% - 0.6em) 0.6em / 0.9em 0.9em no-repeat,
+    var(--screw) 0.6em calc(100% - 0.6em) / 0.9em 0.9em no-repeat,
+    var(--screw) calc(100% - 0.6em) calc(100% - 0.6em) / 0.9em 0.9em no-repeat,
+    repeating-linear-gradient(0deg, #fff0 0 2px, #ffffff38 2px 3px),
+    linear-gradient(100deg, #a9afb3, #eceef0 30%, #bfc5c9 58%, #e3e6e8 80%, #adb3b7);
+  box-shadow:
+    inset 0 0 0 0.1em #ffffffb0,
+    inset 0 0 0 0.22em #7d858a55,
+    0.8em 1.2em 1.6em #0006;
+}
+.speaker {
+  width: 7.2em;
+  height: 2.4em;
+  background: radial-gradient(circle, #454d51 0 0.15em, #0000 0.18em) 0 0 / 0.6em 0.6em;
+}
+.alarm {
+  width: 4.6em;
+  height: 2.8em;
+  border-radius: 0.5em;
+  background: #5f676c;
+  box-shadow: 0 0 0 0.1em #ffffff90;
+  display: grid;
+  place-items: center;
+}
+.alarm span {
+  display: grid;
+  place-items: center;
+  width: 4em;
+  height: 2.2em;
+  border-radius: 0.35em;
+  background: linear-gradient(#ffe45c, #f2b600);
+  box-shadow: 0 0.2em 0.2em #0006;
+  color: #2a2000;
+  font-size: 1em;
+  transform: translateY(-0.1em);
+  transition: transform 0.12s;
+}
+.alarm[data-pressed] span {
+  transform: translateY(0.08em);
+  box-shadow: none;
+}
+
+/* ステンレスの縁 */
+.button {
+  background: linear-gradient(160deg, #f6f8f9, #8a9297);
+  box-shadow:
+    0 0.1em 0.25em #0008,
+    inset 0 0 0 0.1em #5f676c;
+}
+/* 点字 */
+.button::before {
+  content: '';
+  position: absolute;
+  right: calc(100% + 0.45em);
+  top: 50%;
+  width: 0.9em;
+  height: 1.41em;
+  margin-top: -0.7em;
+  background: radial-gradient(circle, #8a9297 0 0.13em, #0000 0.16em) 0 0 / 0.45em 0.47em;
+}
+.cap {
+  display: grid;
+  place-items: center;
+  width: 4.4em;
+  height: 4.4em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #fff, #e6e9eb 55%, #c3c8cc);
+  box-shadow:
+    0 0.3em 0.3em #0007,
+    inset 0 -0.2em 0.3em #0002;
+  color: #2c3134;
+  font-family: 'Helvetica Neue', Arial, sans-serif;
+  transform: translateY(-0.15em);
+  transition:
+    transform 0.14s,
+    box-shadow 0.14s;
+}
+.cap b {
+  font-size: 2.3em;
+  line-height: 1;
+}
+.open .cap {
+  color: #0a7d3c;
+}
+.button[data-pressed] .cap {
+  transform: translateY(0.12em);
+  box-shadow:
+    0 0.05em 0.1em #0007,
+    inset 0 -0.2em 0.3em #0002;
+  transition-duration: 0.03s;
+}
+.button[data-lit] .cap {
+  color: #a34d00;
+  background: radial-gradient(circle at 50% 45%, #fff8dc, #ffc552 55%, #ff9a1f);
+  box-shadow:
+    0 0 1em #ff9d2e,
+    0 0.3em 0.3em #0007;
+}

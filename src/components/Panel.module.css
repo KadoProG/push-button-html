@@ -3,14 +3,17 @@
   height: 100%;
   scroll-snap-align: center;
   scroll-snap-stop: always;
-  padding: 76px 0 194px;
+  position: relative;
+  /* 上は見出しと選択肢、下は切り替えの操作部のぶんを空ける */
+  padding: 124px 0 194px;
+  color: var(--ink);
   display: grid;
   place-items: center;
   overflow: hidden;
 }
 /* 1em = 舞台の 1/40。中の寸法はすべて em で書く */
 .stage {
-  font-size: calc(min(90cqw, 100cqh - 280px, 560px) / 40);
+  font-size: calc(min(90cqw, 100cqh - 328px, 560px) / 40);
   width: 40em;
   height: 40em;
   display: grid;
@@ -20,10 +23,10 @@
 }
 @media (max-height: 560px) {
   .panel {
-    padding: 62px 0 90px;
+    padding: 108px 0 90px;
   }
   .stage {
-    font-size: calc(min(60cqw, 100cqh - 156px) / 40);
+    font-size: calc(min(60cqw, 100cqh - 202px) / 40);
   }
 }
 @media (prefers-reduced-motion: reduce) {

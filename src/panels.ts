@@ -2,15 +2,19 @@ import type { ComponentType } from 'react';
 import { BusButton } from './buttons/bus/BusButton';
 import { CrossingButton } from './buttons/crossing/CrossingButton';
 import { ElevatorButtons } from './buttons/elevator/ElevatorButtons';
+import { ELEVATOR_OPTIONS } from './buttons/elevator/options';
 import { KeyboardButtons } from './buttons/keyboard/KeyboardButtons';
 import { PhoneButtons } from './buttons/phone/PhoneButtons';
 import { RedButton } from './buttons/red/RedButton';
 import { TrainDoorButtons } from './buttons/train/TrainDoorButtons';
+import type { OptionDef, Options } from './lib/options';
 
 /** 各ボタンの部品が受け取るもの。関数はどれも再描画で変わらない */
 export type PanelProps = {
   /** 最初のひとこと */
   hint: string;
+  /** 選ばれている設定。PanelDef の options に並べた項目の値が入る */
+  options: Options;
   /** 押したことを数え、履歴に残す。label は押したもの。message を渡すと、ひとことも変える */
   hit: (label: string, message?: string) => void;
   /** ひとことだけを変える */
@@ -29,6 +33,8 @@ export type PanelDef = {
   onInk: string;
   background: string;
   hint: string;
+  /** 画面の上で選べる項目。先頭の項目がそのまま並び、2つ目からは「設定」の中に入る */
+  options: readonly OptionDef[];
   Component: ComponentType<PanelProps>;
 };
 
@@ -42,6 +48,7 @@ export const PANELS: readonly PanelDef[] = [
     background:
       'linear-gradient(light-dark(#ffcb1f, #3a2900) 54%, light-dark(#f5b400, #2b1e00) 54%)',
     hint: '長押しすると、たまります',
+    options: [],
     Component: RedButton,
   },
   {
@@ -51,6 +58,7 @@ export const PANELS: readonly PanelDef[] = [
     onInk: '#5c1a23',
     background: 'light-dark(#8c2b36, #3b1117)',
     hint: '行き先の階を押してください',
+    options: ELEVATOR_OPTIONS,
     Component: ElevatorButtons,
   },
   {
@@ -60,6 +68,7 @@ export const PANELS: readonly PanelDef[] = [
     onInk: '#0a4f56',
     background: 'light-dark(#12808a, #0a3a40)',
     hint: 'ドアを開けてください',
+    options: [],
     Component: TrainDoorButtons,
   },
   {
@@ -69,6 +78,7 @@ export const PANELS: readonly PanelDef[] = [
     onInk: 'light-dark(#cfe7f8, #17344a)',
     background: 'light-dark(#8fc3e8, #17344a)',
     hint: '手元のキーでも打てます',
+    options: [],
     Component: KeyboardButtons,
   },
   {
@@ -78,6 +88,7 @@ export const PANELS: readonly PanelDef[] = [
     onInk: 'light-dark(#ffdbe1, #4a1f2a)',
     background: 'light-dark(#f7b3bd, #4a1f2a)',
     hint: '右の側面を押す。長押しで電源オフ',
+    options: [],
     Component: PhoneButtons,
   },
   {
@@ -87,6 +98,7 @@ export const PANELS: readonly PanelDef[] = [
     onInk: 'light-dark(#d9f7ef, #15403a)',
     background: 'light-dark(#4fae9b, #15403a)',
     hint: '次で降りますか？',
+    options: [],
     Component: BusButton,
   },
   {
@@ -96,6 +108,7 @@ export const PANELS: readonly PanelDef[] = [
     onInk: '#1d3653',
     background: 'light-dark(#35597d, #13243a)',
     hint: '渡るときに押してください',
+    options: [],
     Component: CrossingButton,
   },
 ];

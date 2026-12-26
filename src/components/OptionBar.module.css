@@ -1,0 +1,54 @@
+.bar {
+  position: absolute;
+  top: 70px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding-inline: 12px;
+}
+.chips {
+  display: flex;
+  gap: 4px;
+  padding: 3px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.chip {
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 22px;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: color-mix(in srgb, var(--ink) 14%, transparent);
+}
+.chip[aria-pressed='true'],
+.chip[aria-expanded='true'] {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.swatch {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff;
+}
+.more {
+  margin-block: 3px;
+}
+.more svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+@media (max-height: 560px) {
+  .bar {
+    top: 58px;
+  }
+}

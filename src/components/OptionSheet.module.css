@@ -1,0 +1,95 @@
+.sheet {
+  --ink: light-dark(#26221c, #f1ece2);
+  --line: light-dark(#0000001f, #ffffff24);
+  position: absolute;
+  top: 124px;
+  right: 16px;
+  width: 300px;
+  max-height: calc(100% - 140px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  border-radius: 18px;
+  background: light-dark(#fbf8f1, #1d1b18);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 12px 32px #0005;
+}
+/* 狭い画面では、下から出す。ボタンの上半分は見えたままになる */
+@media (max-width: 760px) {
+  .sheet {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-height: 46%;
+    border-radius: 18px 18px 0 0;
+  }
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 6px 4px 16px;
+}
+.title {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.2;
+}
+.close {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.close svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.groups {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 16px 16px;
+  display: grid;
+  gap: 12px;
+}
+.group {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.legend {
+  padding: 0;
+  margin-bottom: 6px;
+  font-size: 13px;
+  opacity: 0.65;
+}
+.choice {
+  min-height: 40px;
+  padding: 0 13px;
+  border-radius: 20px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+}
+.choice[aria-pressed='true'] {
+  background: var(--ink);
+  color: light-dark(#fbf8f1, #1d1b18);
+}
+.swatch {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #fff;
+}
