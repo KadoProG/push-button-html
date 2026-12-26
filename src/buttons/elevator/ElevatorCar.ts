@@ -1,8 +1,20 @@
 export type ElevatorView = {
   floor: number;
-  arrow: '' | '↑' | '↓';
+  /** 動いている向き。止まっているときは null */
+  moving: 'up' | 'down' | null;
   /** 行き先に選ばれている階 */
   calls: readonly number[];
+};
+
+type Config = {
+  /** 行き先が無いときのひとこと */
+  hint: string;
+  /** 1階ぶん動くのにかかる時間（ミリ秒） */
+  travelMs: number;
+  /** 着いてからドアが開いている時間（ミリ秒） */
+  doorMs: number;
+  /** もう一度押して取り消せるか。古い機種は、押し込むと着くまで戻らない */
+  canCancel: boolean;
 };
 
 type Listeners = {
@@ -11,10 +23,8 @@ type Listeners = {
   onArrive: () => void;
 };
 
-export const INITIAL_VIEW: ElevatorView = { floor: 1, arrow: '', calls: [] };
+export const INITIAL_VIEW: ElevatorView = { floor: 1, moving: null, calls: [] };
 
-const TRAVEL_MS = 800;
-const DOOR_MS = 2200;
 const DOOR_HOLD_MS = 3000;
 const DOOR_CLOSE_MS = 350;
 
@@ -27,7 +37,7 @@ export class ElevatorCar {
   private timer?: number;
 
   constructor(
-    private hint: string,
+    private config: Config,
     private on: Listeners,
   ) {}
 
@@ -37,7 +47,12 @@ export class ElevatorCar {
 
   /** 行き先を選ぶ。選択済みなら取り消す */
   toggle(floor: number) {
-    if (this.calls.delete(floor)) {
+    if (this.calls.has(floor)) {
+      if (!this.config.canCancel) {
+        this.on.onMessage('一度押すと、着くまで取り消せません');
+        return;
+      }
+      this.calls.delete(floor);
       this.emit();
       this.on.onMessage(`${floor}階を取り消しました`);
       return;
@@ -65,7 +80,7 @@ export class ElevatorCar {
     if (this.calls.size === 0) {
       this.state = 'idle';
       this.emit();
-      this.on.onMessage(this.hint);
+      this.on.onMessage(this.config.hint);
       return;
     }
     if (this.calls.has(this.floor)) {
@@ -77,7 +92,7 @@ export class ElevatorCar {
     this.state = 'moving';
     this.emit();
     this.on.onMessage(this.direction > 0 ? '上へまいります' : '下へまいります');
-    this.wait(TRAVEL_MS, () => {
+    this.wait(this.config.travelMs, () => {
       this.floor += this.direction;
       this.next();
     });
@@ -89,7 +104,7 @@ export class ElevatorCar {
     this.emit();
     this.on.onArrive();
     this.on.onMessage(`${this.floor}階です。ドアが開きます`);
-    this.wait(DOOR_MS, () => this.next());
+    this.wait(this.config.doorMs, () => this.next());
   }
 
   private wait(ms: number, fn: () => void) {
@@ -98,7 +113,7 @@ export class ElevatorCar {
   }
 
   private emit() {
-    const arrow = this.state !== 'moving' ? '' : this.direction > 0 ? '↑' : '↓';
-    this.on.onChange({ floor: this.floor, arrow, calls: [...this.calls] });
+    const moving = this.state !== 'moving' ? null : this.direction > 0 ? 'up' : 'down';
+    this.on.onChange({ floor: this.floor, moving, calls: [...this.calls] });
   }
 }

@@ -18,7 +18,7 @@ src/
   buttons/      ボタンの種類ごとに1フォルダ
   components/   共通の部品。PressButton が、押し込めるボタンの土台
   hooks/        押す・放すの処理、横スクロールの切り替え、タイマー
-  lib/          音、振動、動きを減らす設定
+  lib/          音、振動、履歴、設定の保存
 original/       分割する前の、1ファイル版
 ```
 
@@ -28,6 +28,12 @@ original/       分割する前の、1ファイル版
 2. `src/panels.ts` の `PANELS` に1件足す。
 
 寸法は `em` で書く。1em は舞台の 1/40 で、画面の大きさに合わせて伸び縮みする。
+
+## タイプや設定を増やす
+
+ボタンごとの選択肢は、`src/buttons/<名前>/options.ts` に `OptionDef` の配列で書く。
+先頭の項目は画面の上にそのまま並び、2つ目からは「設定」の窓に入る。選んだ値は localStorage に残る。
+部品の中では `readOptions(定義, props.options)` で読む。
 
 ## 公開
 

@@ -1,0 +1,22 @@
+.window {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  border-radius: 0.3em;
+  background: linear-gradient(#0d0a08, #1a130d);
+  box-shadow:
+    inset 0 0.25em 0.6em #000,
+    0 0 0 0.14em #5f676c,
+    0 0.12em 0 0.2em #ffffffa0;
+  color: #ff8a1e;
+  text-shadow: 0 0 0.25em #ff7a00;
+}
+.window b {
+  font: 400 4.4em/1 'DotGothic16', monospace;
+}
+.window i {
+  font: 400 2em/1 sans-serif;
+  width: 1em;
+}

@@ -15,6 +15,16 @@ export function App() {
     PANELS.map((panel) => ({ count: 0, message: panel.hint })),
   );
   const [historyOpen, setHistoryOpen] = useState(false);
+  const [overlay, setOverlay] = useState<HTMLElement | null>(null);
+
+  // 設定の窓は、別の種類へ移ったら閉じる
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const [sheetIndex, setSheetIndex] = useState(index);
+  if (sheetIndex !== index) {
+    setSheetIndex(index);
+    setSheetOpen(false);
+  }
+  const toggleSheet = useCallback(() => setSheetOpen((open) => !open), []);
   const historyButtonRef = useRef<HTMLButtonElement>(null);
 
   /** 種類ごとの回数とひとことを更新する */
@@ -45,6 +55,9 @@ export function App() {
               active={i === index}
               record={record}
               isCurrent={isCurrent}
+              overlay={overlay}
+              sheetOpen={i === index && sheetOpen}
+              onToggleSheet={toggleSheet}
             />
           ))}
         </main>
@@ -61,6 +74,7 @@ export function App() {
           onStep={step}
           onSelect={goTo}
         />
+        <div ref={setOverlay} />
       </div>
       {historyOpen && <HistorySidebar onClose={closeHistory} />}
     </div>
