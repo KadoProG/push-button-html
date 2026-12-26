@@ -1,0 +1,52 @@
+.view {
+  display: block;
+  height: 100%;
+  overflow: visible;
+}
+.water,
+.swirl {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.swirl {
+  opacity: 0;
+}
+/* 水が引いて、またたまる */
+.view[data-flushing] .water {
+  animation: drain 3s ease-in-out infinite;
+}
+.view[data-flushing] .swirl {
+  opacity: 1;
+  animation: swirl 0.5s linear infinite;
+}
+@keyframes drain {
+  35%,
+  70% {
+    transform: scale(0.25);
+  }
+}
+@keyframes swirl {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.nozzle {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.view[data-spray] .nozzle {
+  opacity: 1;
+}
+.jet {
+  stroke: #2f9be0;
+  animation: jet 0.3s linear infinite;
+}
+.view[data-spray='bidet'] .jet {
+  stroke: #e86aa6;
+}
+@keyframes jet {
+  to {
+    stroke-dashoffset: -7;
+  }
+}

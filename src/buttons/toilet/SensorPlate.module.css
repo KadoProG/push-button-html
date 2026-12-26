@@ -1,0 +1,72 @@
+.plate {
+  width: 20em;
+  padding: 1.8em;
+  border-radius: 1.2em;
+  background:
+    linear-gradient(120deg, #ffffff1c, #fff0 30%, #fff0 55%, #ffffff10 56%, #fff0 70%),
+    linear-gradient(160deg, #1d2026, #0a0b0e);
+  box-shadow:
+    inset 0 0 0 0.1em #ffffff40,
+    0.8em 1em 1.4em #0006;
+  display: grid;
+  justify-items: center;
+  gap: 1.4em;
+  color: #fff;
+}
+.note {
+  font-size: 1.5em;
+  line-height: 1.2;
+}
+/* 赤外線の窓。奥で赤いランプが明滅している */
+.eye {
+  position: relative;
+  width: 9em;
+  height: 9em;
+  border-radius: 50%;
+  border: 0.12em solid #ffffff50;
+  background: radial-gradient(circle, #3a0a0a, #0c0c0e 70%);
+  display: grid;
+  place-items: center;
+  transition:
+    border-color 0.4s,
+    box-shadow 0.4s;
+}
+.eye::after {
+  content: '';
+  width: 1.2em;
+  height: 1.2em;
+  border-radius: 50%;
+  background: #ff3b2f;
+  box-shadow: 0 0 1em #ff3b2f;
+  animation: sense 1.6s ease-in-out infinite;
+}
+@keyframes sense {
+  50% {
+    opacity: 0.25;
+  }
+}
+.eye[data-pressed] {
+  border-color: #39b8ff;
+  box-shadow: 0 0 2em #39b8ff;
+  transition-duration: 0.03s;
+}
+.manual {
+  width: 9em;
+  height: 3.8em;
+  min-height: 44px;
+  border-radius: 0.6em;
+  background: linear-gradient(#f4f6f7, #c5ccd1);
+  box-shadow: 0 0.3em 0 #848c92;
+  color: #22282c;
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+.manual b {
+  font-size: 1.6em;
+}
+.manual[data-pressed] {
+  transform: translateY(0.25em);
+  box-shadow: 0 0.05em 0 #848c92;
+  transition-duration: 0.03s;
+}

@@ -11,6 +11,8 @@ import { PHONE_OPTIONS } from './buttons/phone/options';
 import { PhoneButtons } from './buttons/phone/PhoneButtons';
 import { RED_OPTIONS } from './buttons/red/options';
 import { RedButton } from './buttons/red/RedButton';
+import { TOILET_OPTIONS } from './buttons/toilet/options';
+import { ToiletButtons } from './buttons/toilet/ToiletButtons';
 import { TRAIN_OPTIONS } from './buttons/train/options';
 import { TrainDoorButtons } from './buttons/train/TrainDoorButtons';
 import type { OptionDef, Options } from './lib/options';
@@ -116,5 +118,15 @@ export const PANELS: readonly PanelDef[] = [
     hint: '渡るときに押してください',
     options: CROSSING_OPTIONS,
     Component: CrossingButton,
+  },
+  {
+    id: 'toilet',
+    name: 'トイレ',
+    ink: 'light-dark(#0b3238, #d8f4f7)',
+    onInk: 'light-dark(#d8f4f7, #12383d)',
+    background: 'light-dark(#8ecfd6, #12383d)',
+    hint: '用が済んだら、流してください',
+    options: TOILET_OPTIONS,
+    Component: ToiletButtons,
   },
 ];

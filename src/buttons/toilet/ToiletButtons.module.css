@@ -1,0 +1,23 @@
+/* 便器の絵と操作盤を、縦に並べる。壁リモコンは絵が上、ほかは操作盤が上 */
+.toilet {
+  width: 40em;
+  height: 40em;
+  display: grid;
+  grid-template-rows: 13em minmax(0, 1fr);
+  gap: 1.6em;
+  justify-items: center;
+}
+.controls {
+  display: grid;
+  place-items: center;
+}
+.toilet:not([data-type='washlet']) {
+  grid-template-rows: minmax(0, 1fr) 13em;
+}
+.toilet:not([data-type='washlet']) .view {
+  grid-row: 2;
+  position: relative;
+}
+.toilet:not([data-type='washlet']) .controls {
+  grid-row: 1;
+}
