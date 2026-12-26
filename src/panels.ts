@@ -5,6 +5,7 @@ import { ElevatorButtons } from './buttons/elevator/ElevatorButtons';
 import { ELEVATOR_OPTIONS } from './buttons/elevator/options';
 import { KeyboardButtons } from './buttons/keyboard/KeyboardButtons';
 import { PhoneButtons } from './buttons/phone/PhoneButtons';
+import { RED_OPTIONS } from './buttons/red/options';
 import { RedButton } from './buttons/red/RedButton';
 import { TrainDoorButtons } from './buttons/train/TrainDoorButtons';
 import type { OptionDef, Options } from './lib/options';
@@ -48,7 +49,7 @@ export const PANELS: readonly PanelDef[] = [
     background:
       'linear-gradient(light-dark(#ffcb1f, #3a2900) 54%, light-dark(#f5b400, #2b1e00) 54%)',
     hint: '長押しすると、たまります',
-    options: [],
+    options: RED_OPTIONS,
     Component: RedButton,
   },
   {

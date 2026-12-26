@@ -1,24 +1,26 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { createPortal } from 'react-dom';
 import { PressButton } from '../../components/PressButton';
-import { tone } from '../../lib/sound';
+import { readOptions } from '../../lib/options';
 import type { PanelProps } from '../../panels';
+import { DEPTHS, LABELS, PALETTES, SIZES, SPRINGS } from './looks';
+import { RED_OPTIONS } from './options';
 import styles from './RedButton.module.css';
-import { RedButtonMotion, type RedButtonLabel } from './RedButtonMotion';
+import { RedButtonMotion, type RedButtonPhase } from './RedButtonMotion';
+import { SOUNDS } from './sounds';
 
-/** 続けて押すと上がっていくドレミ（Hz） */
-const SCALE = [523, 587, 659, 784, 880, 1047, 1175, 1319];
 /** この間隔（ミリ秒）より短ければ、連打とみなす */
 const COMBO_GAP = 900;
 
-export function RedButton({ hint, hit }: PanelProps) {
+export function RedButton({ hint, options, hit }: PanelProps) {
+  const o = readOptions(RED_OPTIONS, options);
   const unitRef = useRef<HTMLDivElement>(null);
   const plungerRef = useRef<HTMLSpanElement>(null);
   const ringRef = useRef<SVGEllipseElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const motion = useRef<RedButtonMotion>(null);
   const stats = useRef({ total: 0, combo: 0, last: -Infinity });
-  const [label, setLabel] = useState<RedButtonLabel>('押す');
+  const [phase, setPhase] = useState<RedButtonPhase>('idle');
 
   useEffect(() => {
     const m = new RedButtonMotion(
@@ -28,16 +30,22 @@ export function RedButton({ hint, hit }: PanelProps) {
         ring: ringRef.current!,
         canvas: canvasRef.current!,
       },
-      setLabel,
+      setPhase,
     );
     motion.current = m;
     return () => m.destroy();
   }, []);
 
+  const canCharge = o.charge === 'on';
+  useEffect(() => {
+    motion.current?.configure({ springs: SPRINGS[o.motion], charge: canCharge });
+  }, [o.motion, canCharge]);
+
+  const sound = SOUNDS[o.sound];
+
   const handleDown = () => {
     motion.current?.press();
-    tone(190, 55, 0.11, 0.5);
-    tone(1500, 500, 0.025, 0.12, 'square');
+    sound.down();
   };
 
   const handleUp = (completed: boolean) => {
@@ -50,24 +58,36 @@ export function RedButton({ hint, hit }: PanelProps) {
     s.last = now;
     s.total++;
 
-    const note = SCALE[s.combo % SCALE.length];
-    tone(note, note * 1.02, 0.22, 0.2, 'triangle');
+    const full = charge >= 1;
+    sound.up(s.combo);
+    if (full) sound.full();
+    if (o.confetti === 'always' || (o.confetti === 'full' && full)) motion.current?.celebrate();
 
-    if (charge >= 1) {
-      [0, 2, 4, 5, 7].forEach((k, i) =>
-        tone(SCALE[k], SCALE[k], 0.35, 0.16, 'triangle', i * 0.06),
-      );
-      motion.current?.celebrate();
-      hit('押す（満タン）', '満タン、お見事！');
-    } else if (s.combo >= 12) hit('押す', '止まらなくなってきた');
+    if (full) hit('押す（満タン）', '満タン、お見事！');
+    else if (s.combo >= 12) hit('押す', '止まらなくなってきた');
     else if (s.combo >= 5) hit('押す', 'いいリズム');
     else if (s.total === 1) hit('押す', 'ね、もう一回');
     else if (charge > 0.25) hit('押す', 'もう少しで満タン');
-    else hit('押す', hint);
+    else hit('押す', canCharge ? hint : '何回でもどうぞ');
   };
 
+  const palette = PALETTES[o.color];
+  const text = phase === 'charging' ? 'ぐぐ' : phase === 'full' ? '放せ' : LABELS[o.label];
+  const style = {
+    '--size': SIZES[o.size],
+    '--depth': DEPTHS[o.depth],
+    '--light': palette.light,
+    '--main': palette.main,
+    '--deep': palette.deep,
+    '--side': palette.side,
+    '--dark': palette.dark,
+    '--hole': palette.hole,
+    '--text': palette.text,
+    '--ring': palette.ring,
+  } as CSSProperties;
+
   return (
-    <div ref={unitRef} className={styles.unit}>
+    <div ref={unitRef} className={styles.unit} style={style} data-base={o.base}>
       <div className={styles.shade} />
       <div className={styles.base} />
       <div className={styles.rim} />
@@ -95,8 +115,10 @@ export function RedButton({ hint, hit }: PanelProps) {
       >
         <span ref={plungerRef} className={styles.plunger}>
           <span className={styles.side} />
-          <span className={styles.cap}>
-            <span className={`display ${styles.label}`}>{label}</span>
+          <span className={styles.cap} data-glow={(o.glow === 'on' && phase !== 'idle') || undefined}>
+            <span className={`display ${styles.label}`} data-long={text.length > 2 || undefined}>
+              {text}
+            </span>
           </span>
         </span>
       </PressButton>

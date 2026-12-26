@@ -2,10 +2,10 @@
   --ink: light-dark(#26221c, #f1ece2);
   --line: light-dark(#0000001f, #ffffff24);
   position: absolute;
-  top: 124px;
-  right: 16px;
+  top: 76px;
+  right: 12px;
   width: 300px;
-  max-height: calc(100% - 140px);
+  max-height: calc(100% - 88px);
   display: grid;
   grid-template-rows: auto minmax(0, 1fr);
   border-radius: 18px;

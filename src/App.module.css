@@ -9,9 +9,15 @@
   overflow: hidden;
   color: var(--ink);
 }
+/* 広い画面では、設定の窓のぶんだけボタンの画面を左へ寄せ、窓に隠れないようにする */
+@media (min-width: 761px) {
+  .main[data-sheet] {
+    --dock: 316px;
+  }
+}
 .scroller {
   position: absolute;
-  inset: 0;
+  inset: 0 var(--dock, 0px) 0 0;
   display: flex;
   overflow-x: auto;
   overflow-y: hidden;
