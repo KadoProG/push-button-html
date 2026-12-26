@@ -1,0 +1,151 @@
+/* いまの自販機。白い本体に、青く光る横長のボタン。下に当たり付きの数字と取り出し口 */
+.machine {
+  width: 31em;
+  height: 40em;
+  padding: 1.2em 1.4em 1.4em;
+  border-radius: 1em;
+  background: linear-gradient(100deg, #e9edf1, #fff 30%, #f1f4f6 70%, #d5dbe0);
+  box-shadow:
+    inset 0 0 0 0.12em #fff,
+    inset 0 0 0 0.3em #b9c2c9,
+    0.8em 1.2em 1.6em #0005;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) 8.6em;
+  gap: 0.9em;
+}
+.brand {
+  justify-self: center;
+  padding: 0.1em 1.2em;
+  border-radius: 0.3em;
+  background: #d81f15;
+  color: #fff;
+  font: 400 1.7em/1.3 'Dela Gothic One', sans-serif;
+  letter-spacing: 0.2em;
+  text-indent: 0.2em;
+}
+/* 商品の見本が並ぶ窓 */
+.shelf {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.9em 0.6em;
+  padding: 0.9em 0.8em;
+  border-radius: 0.5em;
+  background: linear-gradient(#f6fbff, #dfeaf4);
+  box-shadow:
+    inset 0 0.2em 0.6em #00000030,
+    inset 0 0 0 0.12em #9aa8b5;
+}
+.slot {
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  gap: 0.35em;
+}
+.item {
+  height: 6.6em;
+  filter: drop-shadow(0 0.3em 0.2em #0003);
+}
+/* 値段の札。冷たいものは青、温かいものは赤 */
+.strip {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.5em;
+  border-radius: 0.2em;
+  background: #1f7fd6;
+  color: #fff;
+  line-height: 1.5;
+}
+.strip[data-hot] {
+  background: #d8362a;
+}
+.strip span {
+  font-size: 0.95em;
+}
+.strip b {
+  font-size: 1.15em;
+  font-variant-numeric: tabular-nums;
+}
+.select {
+  width: 100%;
+  height: 2.6em;
+  min-height: 24px;
+  border-radius: 0.5em;
+  background: #1b2430;
+  display: grid;
+  place-items: center;
+}
+.cap {
+  display: grid;
+  place-items: center;
+  width: calc(100% - 0.5em);
+  height: 1.9em;
+  border-radius: 0.35em;
+  background: #3a1512;
+  color: #ff6a55;
+  box-shadow: 0 0.2em 0 #000;
+  transform: translateY(-0.12em);
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+.cap b {
+  font-size: 1em;
+  line-height: 1;
+}
+/* 買えるものは、青く光る */
+.select[data-lit] .cap {
+  background: linear-gradient(#6fb6ff, #1d6fff);
+  box-shadow:
+    0 0.2em 0 #0a3a99,
+    0 0 0.8em #3d8bff;
+}
+.select[data-pressed] .cap {
+  transform: translateY(0.1em);
+  box-shadow: 0 0 0.8em #3d8bff;
+  transition-duration: 0.03s;
+}
+
+.lower {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.7em;
+  justify-items: center;
+}
+/* 当たり付きの数字 */
+.lottery {
+  padding: 0.1em 0.8em;
+  border-radius: 0.3em;
+  background: #120c08;
+  color: #ff4a2e;
+  text-shadow: 0 0 0.3em #ff2a10;
+  box-shadow: inset 0 0.1em 0.4em #000;
+}
+.lottery b {
+  font: 400 1.7em/1.2 'DotGothic16', monospace;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+}
+/* 取り出し口。押すと、出てきた商品を取り出す */
+.tray {
+  width: 100%;
+  border-radius: 0.5em;
+  background: linear-gradient(#171b20, #2e353d);
+  box-shadow:
+    inset 0 0.5em 0.8em #000,
+    0 0 0 0.12em #9aa8b5;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.served {
+  height: 8em;
+  rotate: 90deg;
+  animation: drop 0.25s cubic-bezier(0.3, 1.5, 0.6, 1);
+}
+@keyframes drop {
+  from {
+    translate: 0 -5em;
+  }
+}
