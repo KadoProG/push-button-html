@@ -4,6 +4,7 @@ import { CrossingButton } from './buttons/crossing/CrossingButton';
 import { ElevatorButtons } from './buttons/elevator/ElevatorButtons';
 import { ELEVATOR_OPTIONS } from './buttons/elevator/options';
 import { KeyboardButtons } from './buttons/keyboard/KeyboardButtons';
+import { KEYBOARD_OPTIONS } from './buttons/keyboard/options';
 import { PhoneButtons } from './buttons/phone/PhoneButtons';
 import { RED_OPTIONS } from './buttons/red/options';
 import { RedButton } from './buttons/red/RedButton';
@@ -80,7 +81,7 @@ export const PANELS: readonly PanelDef[] = [
     onInk: 'light-dark(#cfe7f8, #17344a)',
     background: 'light-dark(#8fc3e8, #17344a)',
     hint: '手元のキーでも打てます',
-    options: [],
+    options: KEYBOARD_OPTIONS,
     Component: KeyboardButtons,
   },
   {

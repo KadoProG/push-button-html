@@ -1,0 +1,157 @@
+/* 黒塗りのタイプライター。丸いキーを押すと、紙に活字が打たれる */
+.keyboard {
+  width: 40em;
+  display: grid;
+  font-family: 'Courier New', Courier, monospace;
+}
+
+/* 紙。下の黒い筒は、紙を巻きつけるローラー */
+.screen {
+  position: relative;
+  height: 9em;
+  margin: 0 2.6em 1.6em;
+  padding: 0 1.4em 1.5em;
+  display: flex;
+  align-items: flex-end;
+  background: linear-gradient(#fdfaf0, #f1ead8);
+  box-shadow: 0 0 0.6em #0005;
+  color: #1c1a17;
+}
+.screen::after {
+  content: '';
+  position: absolute;
+  left: -1.8em;
+  right: -1.8em;
+  bottom: -1.2em;
+  height: 2.2em;
+  border-radius: 1.1em;
+  background:
+    linear-gradient(90deg, #c9c9cc 0 1.4em, #0000 1.4em calc(100% - 1.4em), #c9c9cc calc(100% - 1.4em)),
+    linear-gradient(#4a4a4d, #111 45%, #2c2c2f);
+  box-shadow: 0 0.3em 0.4em #0006;
+}
+.screen span {
+  position: relative;
+  z-index: 1;
+  font-size: 2.4em;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  white-space: pre;
+}
+/* 次に打つ位置を示す、赤い目印 */
+.screen span::after {
+  content: '';
+  display: inline-block;
+  width: 0.5em;
+  height: 0.1em;
+  margin-left: 0.08em;
+  background: #c4271b;
+}
+
+.keys {
+  background: linear-gradient(#303034, #0e0e10);
+  border-radius: 2.4em 2.4em 1.2em 1.2em;
+  padding: 2.2em 2.2em 1.8em;
+  display: grid;
+  gap: 1.3em 0.6em;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  box-shadow:
+    inset 0 0.2em 0 #ffffff30,
+    inset 0 0 0 0.6em #0000,
+    inset 0 0 0 0.68em #c8a85a70,
+    0 1.2em 0 #050506,
+    0.6em 2.2em 1em #0006;
+}
+.key {
+  position: relative;
+  height: 5.4em;
+  display: grid;
+  place-items: center;
+}
+/* キーを支える金属の棒 */
+.key::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0.5em;
+  height: 3.6em;
+  margin-left: -0.25em;
+  background: linear-gradient(90deg, #5a5a5e, #e2e2e4, #5a5a5e);
+}
+/* クロムの縁に、ガラスをかぶせた文字板 */
+.cap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 4.8em;
+  height: 4.8em;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #fffdf4, #efe6cc 60%, #cfc3a1);
+  box-shadow:
+    0 0 0 0.3em #dcdcde,
+    0 0 0 0.4em #5f5f63,
+    0 0.7em 0.4em #000b,
+    inset 0 0.15em 0.2em #fff,
+    inset 0 0 0 0.1em #00000030;
+  color: #1c1a17;
+  transform: translateY(-0.35em);
+  transition:
+    transform 0.1s,
+    box-shadow 0.1s;
+}
+.cap b {
+  font-size: 2.5em;
+  line-height: 1;
+}
+.key[data-pressed] .cap {
+  transform: translateY(0.45em);
+  box-shadow:
+    0 0 0 0.3em #dcdcde,
+    0 0 0 0.4em #5f5f63,
+    0 0.1em 0.1em #000b,
+    inset 0 0.15em 0.2em #fff,
+    inset 0 0 0 0.1em #00000030;
+  transition-duration: 0.02s;
+}
+.space,
+.enter {
+  height: 4.4em;
+}
+.space::before,
+.enter::before {
+  display: none;
+}
+.space {
+  grid-column: span 3;
+}
+.space .cap {
+  width: 100%;
+  height: 3.2em;
+  border-radius: 1.6em;
+  background: linear-gradient(#45454a, #17171a);
+  box-shadow:
+    0 0 0 0.1em #6a6a6e,
+    0 0.7em 0.4em #000b,
+    inset 0 0.15em 0 #ffffff35;
+}
+.space[data-pressed] .cap {
+  box-shadow:
+    0 0 0 0.1em #6a6a6e,
+    0 0.1em 0.1em #000b,
+    inset 0 0.15em 0 #ffffff35;
+}
+.enter {
+  grid-column: span 2;
+}
+.enter .cap {
+  width: 100%;
+  height: 3.8em;
+  border-radius: 1.9em;
+  color: #b3261e;
+  font-family: 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+}
+.enter .cap b {
+  font-size: 2em;
+}
