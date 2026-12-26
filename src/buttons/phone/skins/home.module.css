@@ -1,0 +1,105 @@
+/* ホームボタンのある形。画面の上下に広い縁がある。電源は右、音量は左 */
+.phone {
+  width: 20.6em;
+  height: 40em;
+}
+.body {
+  position: absolute;
+  inset: 0;
+  border-radius: 3.4em;
+  background: var(--metal);
+  box-shadow: 1em 1.2em 1.4em #0004;
+}
+/* 前面のガラス */
+.body::after {
+  content: '';
+  position: absolute;
+  inset: 0.35em;
+  border-radius: 3.1em;
+  background: linear-gradient(120deg, #ffffff30, #fff0 30%), var(--face);
+}
+.screen {
+  inset: 5.2em 1.1em 5.8em;
+  border-radius: 0.15em;
+}
+/* 受話口 */
+.notch {
+  position: absolute;
+  top: 2.4em;
+  left: 50%;
+  width: 3.6em;
+  height: 0.5em;
+  margin-left: -1.8em;
+  border-radius: 0.3em;
+  background: #2a2a2d;
+  box-shadow: inset 0 0.1em 0.1em #000;
+}
+/* 沈まないホームボタン。押すと、輪の内側が少し暗くなる */
+.home {
+  position: absolute;
+  left: 50%;
+  bottom: 0.95em;
+  width: 3.9em;
+  height: 3.9em;
+  margin-left: -1.95em;
+  border-radius: 50%;
+  background: var(--face);
+  box-shadow:
+    inset 0 0 0 0.2em var(--ring),
+    inset 0 0.15em 0.3em #0003;
+  transition: box-shadow 0.15s;
+}
+.home[data-pressed] {
+  box-shadow:
+    inset 0 0 0 0.2em var(--ring),
+    inset 0 0.2em 0.9em #0008;
+  transition-duration: 0.03s;
+}
+
+.button {
+  position: absolute;
+  width: 5.4em;
+}
+.button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2em;
+  border-radius: 0.6em;
+  background: linear-gradient(90deg, var(--nub-dark), var(--nub-light) 60%, var(--nub-dark));
+  transition: transform 0.12s;
+}
+.power {
+  right: -4.4em;
+  top: 9em;
+  height: 6em;
+}
+.power::before {
+  left: 0;
+}
+.volumeUp,
+.volumeDown {
+  left: -4.4em;
+  height: 4.4em;
+}
+.volumeUp {
+  top: 9em;
+}
+.volumeDown {
+  top: 14.4em;
+}
+.volumeUp::before,
+.volumeDown::before {
+  right: 0;
+}
+.button[data-pressed]::before {
+  transition-duration: 0.03s;
+}
+.power[data-pressed]::before {
+  transform: translateX(-0.75em);
+}
+.volumeUp[data-pressed]::before,
+.volumeDown[data-pressed]::before {
+  transform: translateX(0.75em);
+}

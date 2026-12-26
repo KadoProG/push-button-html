@@ -8,7 +8,8 @@
 .date {
   display: block;
   font-size: 1.7em;
-  margin-top: 3.4em;
+  margin-top: 12%;
+  padding-top: 1em;
 }
 .clock {
   display: block;
@@ -16,25 +17,11 @@
   margin-top: 0.12em;
   font-variant-numeric: tabular-nums;
 }
-.volume {
-  position: absolute;
-  left: 1em;
-  top: 9em;
-  width: 0.9em;
-  height: 9em;
-  border-radius: 0.5em;
-  background: #0006;
-  overflow: hidden;
-  opacity: 0;
-  transition: opacity 0.2s;
-}
-.volume[data-show] {
-  opacity: 1;
-}
-.volume i {
+.note {
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 0;
-  background: #fff;
+  bottom: 1.2em;
+  font-size: 1.25em;
+  opacity: 0.85;
 }

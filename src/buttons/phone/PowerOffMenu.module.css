@@ -1,12 +1,13 @@
 .menu {
   height: 100%;
   background: #33343a;
-  padding: 7em 1.6em 0;
+  padding: 22% 1.5em 0;
 }
 .label {
   display: block;
-  font-size: 1.7em;
-  margin-bottom: 0.7em;
+  font-size: 1.4em;
+  margin-bottom: 0.8em;
+  white-space: nowrap;
 }
 .slider {
   appearance: none;
@@ -36,7 +37,10 @@
   background: #fff radial-gradient(circle, #fff 0 22%, #e8281e 24% 38%, #fff 40%);
 }
 .cancel {
-  margin-top: 11em;
+  position: absolute;
+  left: 50%;
+  bottom: 1.6em;
+  margin-left: -4.5em;
   width: 9em;
   height: 4.6em;
   min-height: 44px;

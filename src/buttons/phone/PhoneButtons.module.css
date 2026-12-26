@@ -1,36 +1,37 @@
+/* 画面の中身と、本体の色。どの世代にも共通。本体の形とボタンの位置は skins/ の CSS で付ける */
 .phone {
   position: relative;
-  width: 21.4em;
-  height: 40em;
 }
-.body {
-  position: absolute;
-  inset: 0;
-  border-radius: 3.6em;
-  background: linear-gradient(90deg, #77716a, #d8d2c8 4%, #a59e94 9% 91%, #e6e0d6 96%, #77716a);
-  box-shadow: 1em 1.2em 0 #0003;
+/* --metal: 側面の金属、--face: 画面のまわりの面、--ring: ホームボタンの輪、
+   --nub-dark と --nub-light: 側面のボタン */
+.phone[data-color='silver'] {
+  --metal: linear-gradient(90deg, #8a8f94, #eceef0 4%, #b4b8bc 9% 91%, #f0f2f3 96%, #8a8f94);
+  --face: #f4f4f2;
+  --ring: #c4c4c8;
+  --nub-dark: #9a9fa4;
+  --nub-light: #f4f5f6;
+}
+.phone[data-color='black'] {
+  --metal: linear-gradient(90deg, #1c1c1e, #5a5b60 4%, #2c2c2e 9% 91%, #606166 96%, #1c1c1e);
+  --face: #0b0b0c;
+  --ring: #3a3a3e;
+  --nub-dark: #2a2a2d;
+  --nub-light: #6e6f74;
+}
+.phone[data-color='gold'] {
+  --metal: linear-gradient(90deg, #a88f5a, #f8eac6 4%, #d6bf8a 9% 91%, #faedcb 96%, #a88f5a);
+  --face: #f8f6f0;
+  --ring: #d6bf8a;
+  --nub-dark: #b89f6a;
+  --nub-light: #fbefd0;
 }
 
-/* 画面 */
 .screen {
   position: absolute;
-  inset: 0.7em;
-  border-radius: 3em;
   background: #000;
   overflow: hidden;
   color: #fff;
   text-align: center;
-}
-.island {
-  position: absolute;
-  z-index: 2;
-  top: 1.7em;
-  left: 50%;
-  width: 6em;
-  height: 1.7em;
-  margin-left: -3em;
-  border-radius: 1em;
-  background: #000;
 }
 .layer {
   position: absolute;
@@ -60,52 +61,26 @@
     transform: rotate(1turn);
   }
 }
-
-/* 側面のボタン。押しやすいよう、見た目より広い範囲で反応する */
-.button {
+/* 音量の表示 */
+.volume {
   position: absolute;
-  width: 5.4em;
+  left: 1em;
+  top: 28%;
+  width: 0.9em;
+  height: 9em;
+  border-radius: 0.5em;
+  background: #0006;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.2s;
 }
-.button::before {
-  content: '';
+.volume[data-show] {
+  opacity: 1;
+}
+.volume i {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 2em;
-  border-radius: 0.6em;
-  background: linear-gradient(90deg, #8f887e, #efe9df 60%, #8f887e);
-  transition: transform 0.12s;
-}
-.power {
-  right: -4.4em;
-  top: 11em;
-  height: 8.4em;
-}
-.power::before {
   left: 0;
-}
-.volumeUp,
-.volumeDown {
-  left: -4.4em;
-  height: 5em;
-}
-.volumeUp {
-  top: 9.6em;
-}
-.volumeDown {
-  top: 15.8em;
-}
-.volumeUp::before,
-.volumeDown::before {
   right: 0;
-}
-.button[data-pressed]::before {
-  transition-duration: 0.03s;
-}
-.power[data-pressed]::before {
-  transform: translateX(-0.75em);
-}
-.volumeUp[data-pressed]::before,
-.volumeDown[data-pressed]::before {
-  transform: translateX(0.75em);
+  bottom: 0;
+  background: #fff;
 }
