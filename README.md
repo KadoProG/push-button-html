@@ -51,3 +51,15 @@ GitHub Pages には、どのパスでも同じページを返す設定が無い�
 
 初めて公開するときは、リポジトリを public にしてから、Settings → Pages の Source を「GitHub Actions」にし、
 Actions の「GitHub Pages に公開」を手動で実行する。
+
+## アイコンとアイキャッチ
+
+- `public/favicon.svg` がアイコンの元。`favicon-32.png` と `apple-touch-icon.png` はここから作る。
+- `art/og.svg` が、SNS などに貼ったときに出る画像（`public/og.png`）の元。文字に Hiragino Sans を使うので、macOS で書き出す。
+- 公開先の URL を変えたら、`index.html` の `og:url` と `og:image` も合わせる。
+
+```bash
+rsvg-convert -w 1200 -h 630 art/og.svg -o public/og.png
+rsvg-convert -w 32 -h 32 public/favicon.svg -o public/favicon-32.png
+sed 's/rx="14" //' public/favicon.svg | rsvg-convert -w 180 -h 180 -o public/apple-touch-icon.png /dev/stdin
+```

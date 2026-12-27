@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="dome" cx="38%" cy="30%" r="75%">
+      <stop offset="0" stop-color="#ff8a75"/>
+      <stop offset=".45" stop-color="#ee2a1c"/>
+      <stop offset="1" stop-color="#a80f08"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#ffcb1f"/>
+  <ellipse cx="32" cy="43" rx="25" ry="13" fill="#3a1500"/>
+  <ellipse cx="32" cy="40" rx="25" ry="13" fill="#5b5148"/>
+  <path d="M12 38v-9a20 11 0 0 1 40 0v9a20 11 0 0 1-40 0z" fill="#8f0d07"/>
+  <ellipse cx="32" cy="27" rx="20" ry="13" fill="url(#dome)"/>
+  <ellipse cx="25" cy="21" rx="7" ry="3.2" fill="#fff" opacity=".55" transform="rotate(-18 25 21)"/>
+</svg>
